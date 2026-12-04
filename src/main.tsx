@@ -9,10 +9,12 @@ import { ThemePanel } from './components/ThemePanel';
 import { MoodPanel, PhotoPanel, StoryPanel } from './components/Editors';
 import { ExportModal } from './components/ExportModal';
 import { LibraryModal } from './components/LibraryModal';
+import { AppUpdater } from './components/AppUpdater';
 import { createDemo, preloadDemoArt } from './utils/demoContent';
 import type { DemoId } from './utils/demoContent';
 import { importProject } from './utils/project';
 import { useLibrary } from './utils/useLibrary';
+import { isAndroid } from './utils/nativeApp';
 import './studio.css';
 import './miniatures.css';
 
@@ -87,7 +89,7 @@ function App() {
   }
   const edit = (update: (value: Album) => Album) => { if (album) library.commit(album.id,update); };
   const theme = album ? themeMap[album.theme] : themes[0];
-  return <div className="atelier">
+  return <div className={'atelier' + (isAndroid ? ' is-android' : '')}>
     <header className="topbar">
       <div className="identity"><div className="brand-icon"><Aperture size={23} strokeWidth={1.45}/></div><div><strong>拾光画册工坊</strong><span>LUMINA ATELIER</span></div></div>
       <div className="top-divider"></div>
@@ -112,6 +114,7 @@ function App() {
       </aside>}
       <Preview key={album.id} album={album} full={full} toggle={() => setFull(value => !value)}/>
     </div> : <main className="workbench-loading"><Aperture size={40} strokeWidth={1.2}/><p>{library.ready?'请选择一本画册':library.saved}</p></main>}
+    <AppUpdater/>
     {album && modal==='export' && <ExportModal album={album} close={() => setModal(null)} notify={setToast}/>}
     {album && modal==='library' && <LibraryModal albums={library.albums} active={album} close={() => setModal(null)} open={library.open} create={create} copy={library.copy}
       rename={(item,name) => library.commit(item.id,value => ({...value,name}))} remove={library.remove} import={async file => {await library.add(await importProject(file));setTab('themes');setToast('工程包已恢复到作品库');}}/>}

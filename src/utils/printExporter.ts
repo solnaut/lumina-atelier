@@ -2,6 +2,7 @@ import { coverOf, dateLabel, filters, people } from '../model';
 import type { Album, Photo } from '../model';
 import { e, paragraphs } from '../templates/shared/parts';
 import { fonts } from '../templates/shared/baseCss';
+import { isAndroid } from './nativeApp';
 
 const image = (photo: Photo | undefined, label = '') => photo
   ? '<img src="' + e(photo.src) + '" alt="' + e(photo.title || label) + '">' : '';
@@ -37,7 +38,12 @@ h1,h2,p{margin:0}h1{font-size:39pt;line-height:1.12;margin:3mm 0}h2{font-size:24
 </style></head><body><div class="print-actions"><button type="button" id="print">打印 / 另存为 PDF</button></div>${cover}${body}${ending}</body></html>`;
 }
 
-export function openPrint(album: Album) {
+export async function openPrint(album: Album) {
+  if (isAndroid) {
+    const { printAndroidAlbum } = await import('./androidExport');
+    await printAndroidAlbum(printDocument(album), album.story.title || album.name);
+    return;
+  }
   const popup = window.open('', '_blank');
   if (!popup) throw new Error('浏览器拦截了打印窗口，请允许后重试。');
   popup.opener = null;

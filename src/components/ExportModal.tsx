@@ -10,6 +10,7 @@ import type { PosterLayout } from '../utils/posterExporter';
 import { openPrint } from '../utils/printExporter';
 import { projectJSON } from '../utils/project';
 import { download, exportName, sizeLabel } from '../utils/download';
+import { isAndroid, isDesktop } from '../utils/nativeApp';
 
 const formats = [
   { id: 'html', label: '互动网页', suffix: '.html', glyph: FileCode2, description: '照片、版式和互动都在一份文件里。下载后可直接在浏览器中打开。' },
@@ -61,11 +62,16 @@ export function ExportModal({ album, close, notify }: { album: Album; close: () 
     setError('');
     setBusy(true);
     try {
-      if (format.id === 'html' && html) download(html, exportName(title, '.html'));
-      if (format.id === 'png') download(await renderPoster(album, layout), exportName(title + ' · ' + posterLayouts[layout], '.png'));
-      if (format.id === 'pdf') openPrint(album);
-      if (format.id === 'json') download(new Blob([projectJSON(album)], { type: 'application/json;charset=utf-8' }), exportName(title, '.lumina.json'));
-      notify(format.id === 'pdf' ? '打印版画册已打开' : '已发起下载 · ' + format.label);
+      let saved = false;
+      if (format.id === 'html' && html) saved = await download(html, exportName(title, '.html'));
+      if (format.id === 'png') saved = await download(await renderPoster(album, layout), exportName(title + ' · ' + posterLayouts[layout], '.png'));
+      if (format.id === 'pdf') {
+        await openPrint(album);
+        saved = true;
+      }
+      if (format.id === 'json') saved = await download(new Blob([projectJSON(album)], { type: 'application/json;charset=utf-8' }), exportName(title, '.lumina.json'));
+      if (!saved) return;
+      notify(format.id === 'pdf' ? '打印版画册已打开' : (isAndroid || isDesktop ? '已保存 · ' : '已发起下载 · ') + format.label);
       close();
     } catch (reason) { setError(reason instanceof Error ? reason.message : '导出失败，请重试。'); }
     finally { setBusy(false); }

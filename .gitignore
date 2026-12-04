@@ -9,3 +9,12 @@ release/
 .portable-test-*/
 *.exe
 *.log
+src-tauri/target/
+src-tauri/gen/schemas/
+android/app/build/
+android/.gradle/
+android/local.properties
+*.p12
+*.keystore
+*.key
+signing.local.json

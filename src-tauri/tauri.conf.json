@@ -1,0 +1,64 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "拾光画册工坊",
+  "version": "1.0.0",
+  "identifier": "com.solnaut.luminaatelier",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:5173",
+    "beforeDevCommand": "npm run dev",
+    "beforeBuildCommand": "npm run build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "拾光画册工坊",
+        "width": 1340,
+        "height": 850,
+        "minWidth": 650,
+        "minHeight": 570
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "targets": [
+      "nsis",
+      "msi"
+    ],
+    "useLocalToolsDir": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "downloadBootstrapper"
+      },
+      "nsis": {
+        "languages": [
+          "SimpChinese"
+        ]
+      },
+      "wix": {
+        "language": "zh-CN"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDc4M0E2RjRBMUU0RkI1RTEKUldUaHRVOGVTbTg2ZUs5T09CMGZ2cmpmMm1YQXgzWHdaUXZTeVFPSE5zUU81YXJWVXE4Vm9PekgK",
+      "endpoints": [
+        "https://github.com/solnaut/lumina-atelier/releases/latest/download/latest.json",
+        "https://gh-proxy.com/https://github.com/solnaut/lumina-atelier/releases/latest/download/latest-ghproxy.json",
+        "https://cors.isteed.cc/https://github.com/solnaut/lumina-atelier/releases/latest/download/latest-isteed.json"
+      ]
+    }
+  }
+}
