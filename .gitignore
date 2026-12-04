@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.lumina-port
+.desktop-build-*/
+release/
+.env
+.env.*
+.gh-pages-dist/
+.portable-test-*/
+*.exe
+*.log

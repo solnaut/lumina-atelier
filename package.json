@@ -1,0 +1,37 @@
+{
+  "name": "lumina-atelier",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "homepage": "https://solnaut.github.io/lumina-atelier/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/solnaut/lumina-atelier.git"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build-art.mjs && vite build",
+    "build:exe": "node scripts/build-exe.mjs",
+    "verify:exe": "node scripts/verify-exe.mjs",
+    "verify": "node scripts/verify-and-build-demos.mjs",
+    "start": "node serve.mjs",
+    "typecheck": "tsc --noEmit",
+    "deploy:pages": "node scripts/deploy-gh-pages.mjs"
+  },
+  "dependencies": {
+    "exifr": "^7.1.3",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.80",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "parse5": "^7.3.0",
+    "playwright-core": "^1.52.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
