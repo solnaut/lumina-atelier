@@ -25,9 +25,14 @@ const attrs = async (page,selector,attribute,value) => page.waitForFunction(
 const shot = async (page,name) => {
   if (screenshots) await page.screenshot({path:path.join(screenshots,name + '.png'),animations:'disabled'});
 };
-const fits = (page,id) => page.evaluate(() => ({
-  width:innerWidth, content:document.documentElement.scrollWidth,
-})).then(({width,content}) => assert.ok(content<=width+1,id+' 溢出：'+content+' > '+width));
+const fits = async (page,id) => {
+  try {
+    await page.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth + 1, null, { timeout: 1500 });
+  } catch {
+    const { width, content } = await page.evaluate(() => ({ width:innerWidth, content:document.documentElement.scrollWidth }));
+    assert.ok(content<=width+1,id+' 溢出：'+content+' > '+width);
+  }
+};
 
 async function newThemeTests(page,id) {
   const click = selector => page.locator(selector).click();

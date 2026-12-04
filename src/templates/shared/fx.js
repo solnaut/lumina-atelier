@@ -1,7 +1,7 @@
 function bindAtmosphere(style) {
   const canvas = one('[data-fx]');
   const context = canvas?.getContext('2d');
-  if (!context || style === 'none') return () => {};
+  if (!context) return () => {};
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
   const palettes = {
     stardust: ['#fffbe8','#d0b9ff','#9dd9ff'],
@@ -92,20 +92,28 @@ function bindAtmosphere(style) {
     for (const p of particles) drawParticle(p,dt,false);
     for (const p of bursts) drawParticle(p,dt,true);
     bursts = bursts.filter(p => p.life > 0);
+    if (style === 'none' && !bursts.length) {
+      context.clearRect(0,0,width,height);
+      canvas.classList.remove('is-bursting');
+      frame = 0;
+      return;
+    }
     frame = requestAnimationFrame(tick);
   }
   function sync() {
-    cancelAnimationFrame(frame); last = 0;
-    if (!document.hidden && !preference.matches) frame = requestAnimationFrame(tick);
-    else context.clearRect(0,0,width,height);
+    cancelAnimationFrame(frame); frame = 0; last = 0;
+    if (!document.hidden && !preference.matches && (style !== 'none' || bursts.length)) frame = requestAnimationFrame(tick);
+    else { context.clearRect(0,0,width,height); canvas.classList.remove('is-bursting'); }
   }
   resize(); sync();
   addEventListener('resize',resize,{ passive:true });
   document.addEventListener('visibilitychange',sync);
   preference.addEventListener('change',sync);
   return function triggerBurst(x,y,kind = 'stardust') {
-    if (preference.matches || document.hidden) return;
+    if (preference.matches || document.hidden || !palettes[kind]) return;
+    if (style === 'none') { canvas.classList.add('is-bursting'); resize(); }
     bursts = bursts.slice(-95).concat(Array.from({ length: 68 }, () => particle(kind,x,y)));
+    if (!frame) { last = 0; frame = requestAnimationFrame(tick); }
   };
 }
 
