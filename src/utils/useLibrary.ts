@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { blankAlbum, newId } from '../model';
+import { blankAlbum, defaults, emptyStory, newId } from '../model';
 import type { Album } from '../model';
 import { createDemo, preloadDemoArt } from './demoContent';
 import { deleteAlbum, listAlbums, saveAlbum } from './db';
@@ -78,7 +78,19 @@ export function useLibrary(notify: (message: string) => void) {
   useEffect(() => {
     let mounted = true;
     const initialize = async () => {
-      const loaded = (await listAlbums()).sort((a,b) => b.updatedAt-a.updatedAt);
+      const loaded = (await listAlbums()).map(album => {
+        const { story, atmosphere } = album;
+        return {
+          ...album,
+          story: {
+            ...story, institution:story.institution ?? emptyStory.institution,
+            honor:story.honor ?? emptyStory.honor, serialNo:story.serialNo ?? emptyStory.serialNo,
+          },
+          atmosphere: {
+            ...atmosphere, effect:atmosphere.effect ?? defaults.effect, slideshow:atmosphere.slideshow ?? defaults.slideshow,
+          },
+        };
+      }).sort((a,b) => b.updatedAt-a.updatedAt);
       if (!loaded.length) {
         await preloadDemoArt();
         loaded.push(createDemo('vows'));

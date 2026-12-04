@@ -34,7 +34,8 @@ export function LibraryModal(props: {
     }}/>
     <div className="library-demos"><span className="kicker">从示例开始</span>
       <div><button type="button" onClick={() => void run(() => props.create('coast'))} disabled={busy}><span>阿那亚的夏末海风<small>三周年情侣旅行</small></span><ArrowUpRight size={15}/></button>
-        <button type="button" onClick={() => void run(() => props.create('vows'))} disabled={busy}><span>暮春之约<small>婚恋典藏纪念</small></span><ArrowUpRight size={15}/></button></div>
+        <button type="button" onClick={() => void run(() => props.create('vows'))} disabled={busy}><span>暮春之约<small>婚恋典藏纪念</small></span><ArrowUpRight size={15}/></button>
+        <button type="button" onClick={() => void run(() => props.create('grad'))} disabled={busy}><span>盛夏毕业礼<small>2026 届青春纪念</small></span><ArrowUpRight size={15}/></button></div>
     </div>
     <div className="section-label library-label"><h3>我的画册</h3><span>{props.albums.length} 本</span></div>
     <div className="library-list">

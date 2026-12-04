@@ -1,4 +1,8 @@
-export const themeIds = ['wedding-cinema', 'oriental-romance', 'polaroid-desk', 'editorial-gallery', 'travel-passport', 'orbit-3d', 'film-darkroom', 'pocket-memory-os', 'kyoto-minimal', 'vintage-gazette'] as const;
+export const themeIds = [
+  'wedding-cinema', 'oriental-romance', 'polaroid-desk', 'editorial-gallery', 'travel-passport',
+  'orbit-3d', 'film-darkroom', 'pocket-memory-os', 'kyoto-minimal', 'vintage-gazette',
+  'graduation-diploma', 'honor-certificate', 'vinyl-record', 'magic-book', 'holo-collector', 'time-capsule',
+] as const;
 export type ThemeId = typeof themeIds[number];
 
 export const filters = {
@@ -12,8 +16,13 @@ export const filters = {
 } as const;
 export type Filter = keyof typeof filters;
 export const fontNames = { serif: '典雅衬线', modern: '现代极简', handwritten: '温润手写' } as const;
-export const scenes = { box: '轻柔八音盒', piano: '午后钢琴琶音', sea: '海浪微风' } as const;
+export const scenes = { box: '轻柔八音盒', piano: '午后钢琴琶音', sea: '海浪微风', campus: '毕业晚风钟声' } as const;
 export type Scene = keyof typeof scenes;
+export const effects = {
+  auto: '随主题自动', none: '纯净无特效', stardust: '流光星尘', petals: '漫天花瓣',
+  confetti: '鎏金礼花', bokeh: '电影光斑', aurora: '极光流彩',
+} as const;
+export type Effect = keyof typeof effects;
 export type Camera = { model: string; focal: string; aperture: string; shutter: string; iso: string; note: string };
 export type Photo = {
   id: string; src: string; thumb: string; width: number; height: number; color: string;
@@ -22,10 +31,12 @@ export type Photo = {
 export type Story = {
   title: string; subtitle: string; nameA: string; nameB: string; signature: string; startDate: string; eventDate: string;
   location: string; from: string; to: string; intro: string; ending: string; weather: string;
+  institution: string; honor: string; serialNo: string;
   lock: boolean; password: string; hint: string;
 };
 export type Atmosphere = {
   filter: Filter; font: keyof typeof fontNames; accent: string; grain: boolean;
+  effect: Effect; slideshow: boolean;
   music: 'off' | 'local' | Scene; audio: string; audioName: string;
 };
 export type Album = {
@@ -37,8 +48,12 @@ export const emptyCamera: Camera = { model: '', focal: '', aperture: '', shutter
 export const emptyStory: Story = {
   title: '', subtitle: '', nameA: '', nameB: '', signature: '', startDate: '', eventDate: '',
   location: '', from: '', to: '', intro: '', ending: '', weather: '', lock: false, password: '', hint: '',
+  institution: '', honor: '', serialNo: '',
 };
-export const defaults: Atmosphere = { filter: 'original', font: 'serif', accent: '', grain: false, music: 'off', audio: '', audioName: '' };
+export const defaults: Atmosphere = {
+  filter: 'original', font: 'serif', accent: '', grain: false, music: 'off', audio: '', audioName: '',
+  effect: 'auto', slideshow: true,
+};
 export const newId = () => globalThis.crypto.randomUUID();
 export const blankAlbum = (name = '未命名画册'): Album => ({
   id: newId(), name, theme: 'wedding-cinema', story: { ...emptyStory }, atmosphere: { ...defaults },

@@ -83,3 +83,28 @@
 .art-vintage-gazette .p1{left:83%;top:42%;width:16%;height:21%;filter:grayscale(1)}
 .art-vintage-gazette .p2{left:83%;top:70%;width:16%;height:21%;filter:grayscale(1)}
 @media(max-width:740px){.theme-art{height:clamp(68px,22vw,120px)}}
+.art-graduation-diploma{background:linear-gradient(140deg,#b9a17c,#fbf0d6 42%,#b9a47f)}
+.art-graduation-diploma .mini-layout{inset:12% 15%;border:2px solid #202a43;border-radius:4px;background:linear-gradient(90deg,#23314e 49%,#f8edd4 50%,#dac49b);box-shadow:0 4px 8px #3d2b3f85}
+.art-graduation-diploma .p0{top:21%;left:60%;width:24%;height:47%;border:2px solid #fff3d7;outline:1px solid #c0914a}
+.art-graduation-diploma i{inset:7%;width:36%;border:3px double #ddbc7a}
+.art-graduation-diploma b{left:8%;top:39%;width:34%;text-align:center;color:#f4d69a}.art-graduation-diploma em{bottom:12%;right:10%;width:12px;aspect-ratio:1;border:2px double #a52c2c;border-radius:50%}
+.art-honor-certificate{background:radial-gradient(at 14% 0%,#7c9c88,#273d37)}
+.art-honor-certificate .mini-layout{inset:11% 12%;border:4px double #d7b76f;background:linear-gradient(127deg,#d2b58d,#fff0cd 28%,#d6dfbc 52%,#f3deb1 71%,#b48b64);box-shadow:0 3px 7px #132823}
+.art-honor-certificate .p0{left:38%;top:19%;width:24%;height:46%;border:2px double #9d6d32;border-radius:50%}.art-honor-certificate b{bottom:11%;left:9%;color:#573c2b}
+.art-honor-certificate em{right:8%;bottom:9%;width:15px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#98653b,#ffe9a9,#8e6329,#ffde97,#98653b)}
+.art-vinyl-record{background:repeating-linear-gradient(5deg,#96624a 0 2px,#85503a 3px 5px)}
+.art-vinyl-record .mini-layout{inset:11% 9%;overflow:visible}
+.art-vinyl-record i{right:5%;height:100%;aspect-ratio:1;background:repeating-radial-gradient(circle,#221d21 0 1px,#3a3036 1px 2px,#17161d 3px 5px);border-radius:50%;box-shadow:2px 4px 7px #1c131b99}
+.art-vinyl-record em{right:23%;top:35%;height:30%;aspect-ratio:1;border-radius:50%;background:#d68558;z-index:1}
+.art-vinyl-record .p0{left:6%;width:49%;height:100%;border:1px solid #edc1a6;box-shadow:0 4px 8px #27192199;z-index:2}.art-vinyl-record b{bottom:8%;left:11%;z-index:3;color:#fff3db;background:#251a20b9;padding:2px}
+.art-magic-book{background:radial-gradient(at 65% 20%,#bfa480,#715039)}
+.art-magic-book .mini-layout{inset:15% 12%;border:3px solid #533522;border-radius:4px;background:linear-gradient(90deg,#ecd4ad,#fcf2d9 44%,#866135 50%,#ffefd4 53%,#f9e4bd 93%,#dfbb8a);box-shadow:1px 5px #98764e,0 8px 8px #332819a1;transform:perspective(170px) rotateX(14deg)}
+.art-magic-book .p0{left:8%;top:14%;width:34%;height:70%;border:1px solid #9e764a}.art-magic-book b{color:#674724;left:57%;top:27%}.art-magic-book i{left:57%;top:46%;width:30%;height:29%;background:repeating-linear-gradient(0deg,transparent 0 2px,#a77b4d77 3px 4px)}
+.art-holo-collector{background:radial-gradient(at 55% 35%,#54428b,#211933 79%)}
+.art-holo-collector .p0,.art-holo-collector .p1,.art-holo-collector .p2{top:13%;width:36%;height:69%;border:3px double #f0b4f2;border-radius:4px;box-shadow:0 4px 8px #0d0a18}
+.art-holo-collector .p0{left:12%;transform:rotate(-16deg)}.art-holo-collector .p1{right:12%;transform:rotate(16deg);border-color:#abf5da}.art-holo-collector .p2{left:32%;z-index:1;border-color:#eed9ff}
+.art-holo-collector i{z-index:2;inset:13% 33% 18% 32%;background:linear-gradient(127deg,#d998d442,#9befe65e,transparent 40%,#fce99a83,#9d8df363);mix-blend-mode:screen}.art-holo-collector b{left:0;right:0;bottom:4%;z-index:3;text-align:center;color:#eee4ff}
+.art-time-capsule{background:radial-gradient(ellipse at center,#2a7676,#0f202e 64%)}
+.art-time-capsule .mini-layout{inset:7% 12%;border:1px solid #699d9c75;background:repeating-linear-gradient(0deg,#5fb9ad1d 0 1px,transparent 1px 8px);border-radius:6px}
+.art-time-capsule .p0{top:13%;left:50%;translate:-50% 0;height:61%;aspect-ratio:1;border:2px solid #b3fff2;border-radius:50%;box-shadow:0 0 11px #8befe0;overflow:hidden}.art-time-capsule .p0 img{opacity:.62}.art-time-capsule b{bottom:7%;left:0;right:0;text-align:center;color:#c7ffeb}
+.art-time-capsule i,.art-time-capsule em{height:1px;background:#acf3d99c;top:44%;width:20%}.art-time-capsule i{left:4%}.art-time-capsule em{right:4%}

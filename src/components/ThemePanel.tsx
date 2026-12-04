@@ -4,11 +4,13 @@ import { themes } from '../templates';
 import type { Album, ThemeId } from '../model';
 import { demoThumb, preloadDemoArt } from '../utils/demoContent';
 
-const categories = ['全部','婚恋浪漫','情侣日常','旅行纪实','艺术展览','创意互动','摄影纪实'];
+const categories = ['全部','毕业纪念','证书票券','婚恋浪漫','情侣日常','旅行纪实','艺术展览','创意互动','潮玩收藏','摄影纪实'];
 const examples: Record<ThemeId, number[]> = {
   'wedding-cinema':[5], 'oriental-romance':[4], 'polaroid-desk':[0,3,4], 'editorial-gallery':[2,6,1],
   'travel-passport':[7], 'orbit-3d':[6,2,0], 'film-darkroom':[2,7,3], 'pocket-memory-os':[4],
   'kyoto-minimal':[1,4,7], 'vintage-gazette':[3,6,0],
+  'graduation-diploma':[1], 'honor-certificate':[5], 'vinyl-record':[7],
+  'magic-book':[3], 'holo-collector':[2,4,6], 'time-capsule':[2],
 };
 
 export function ThemePanel({ album, onTheme }: { album: Album; onTheme: (theme: ThemeId) => void }) {

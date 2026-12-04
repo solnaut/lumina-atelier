@@ -13,6 +13,10 @@ function mountAlbum(payload) {
   bindOrbit();
   bindPocket();
   updateCalendar();
+  const burst = bindAtmosphere(payload.fx);
+  bindTiltCards();
+  if (payload.slideshow) bindCinemaShow(payload.photos);
+  bindCeremonies(payload.photos, burst);
   soundController(payload.music, payload.audio);
 }
 function decode64(text) {

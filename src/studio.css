@@ -116,7 +116,7 @@ strong,button,label{overflow-wrap:anywhere}
 .editor-label svg{color:var(--gold)}
 .toggle-row{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:35px;gap:.5rem;color:#ded2bf;cursor:pointer;font-size:12px}
 .toggle-row input{position:absolute;right:0;opacity:0}
-.toggle-row i{display:block;width:34px;height:18px;border-radius:12px;border:1px solid #ffffff32;background:#303034;flex:none;transition:background .2s}
+.toggle-row i{display:block;width:34px;height:18px;border-radius:12px;border:1px solid #ffffff32;background:#303034;flex:none;transition:background .2s;pointer-events:none}
 .toggle-row i::before{content:"";display:block;width:12px;height:12px;margin:2px;border-radius:50%;background:#b5a999;transition:transform .2s}
 .toggle-row input:checked+i{background:#a9895f}
 .toggle-row input:checked+i::before{transform:translateX(15px);background:#fff1d9}
@@ -177,6 +177,11 @@ strong,button,label{overflow-wrap:anywhere}
 .library-demos button{display:flex;justify-content:space-between;align-items:center;gap:6px;text-align:left;padding:8px;background:#29231e;border:1px solid #d4b48340;border-radius:5px;font:600 14px var(--serif);color:#f4e7d1}
 .library-demos button:hover{border-color:var(--gold)}
 .library-demos small{display:block;color:#c5ad8f;font:10px var(--sans);margin-top:3px}
+.library-demos>div{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.library-demos button>span{min-width:0;overflow-wrap:anywhere}
+.ceremony-fields{min-width:0;margin:16px 0 0;padding:12px;border:1px solid #ae87604d;border-radius:7px}
+.ceremony-fields legend{padding:0 .45rem;font:600 13px var(--sans);color:inherit}
+.ceremony-fields>p{margin:0 0 10px;font:11px/1.5 var(--sans);opacity:.76}
 .library-label{margin-top:15px;border-top:1px solid var(--line);padding-top:10px}
 .library-list{display:grid;gap:5px}
 .library-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,30px);align-items:center;border:1px solid var(--line);padding:3px;border-radius:5px}

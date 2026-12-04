@@ -228,6 +228,7 @@ async function verifyStudio(url) {
     assert.match(await page.title(), /拾光画册工坊/);
     const frame = page.frameLocator('iframe');
     assert.equal(await frame.locator('h1').textContent(), '暮春之约');
+    assert.equal(await page.locator('.theme-card').count(),16);
     const theme = page.locator('.theme-card[data-theme="film-darkroom"]');
     await theme.click();
     await frame.locator('[data-film]').waitFor();
@@ -278,10 +279,18 @@ async function verifyStudio(url) {
     const pdf = await print.pdf({ printBackground: true, preferCSSPageSize: true });
     assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length, album.photos.length + 2);
     await print.close();
+    await page.getByRole('button',{name:'打开本地作品库'}).click();
+    await page.getByRole('button',{name:/盛夏毕业礼/}).click();
+    await frame.locator('[data-diploma-open]').click();
+    await frame.locator('[data-stamp-btn]').click();
+    await frame.locator('[data-stamp].stamped').waitFor();
+    await frame.locator('[data-cinema-open]').click();
+    await frame.locator('[data-cinema-show][open]').waitFor();
+    await frame.locator('[data-cinema-close]').click();
     assert.deepEqual(remoteRequests, []);
     assert.deepEqual(consoleErrors, []);
     assert.deepEqual(pageErrors, []);
-    console.log(`Playwright 通过工作室渲染、主题切换、HTML、2× PNG（2000 × ${png.readUInt32BE(20)}）、密码锁、工程 JSON 和 A4 PDF，无外部请求或浏览器错误。`);
+    console.log(`Playwright 通过 16 套风格、毕业示例盖章与放映、HTML、2× PNG（2000 × ${png.readUInt32BE(20)}）、密码锁、工程 JSON 和 A4 PDF，无外部请求或浏览器错误。`);
   } finally { await browser.close(); }
 }
 
@@ -298,6 +307,8 @@ public static class LuminaWindows {
   [DllImport("user32.dll")] static extern bool IsIconic(IntPtr hwnd);
   [DllImport("user32.dll", CharSet=CharSet.Unicode)] static extern int GetWindowText(IntPtr hwnd, StringBuilder text, int length);
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+  [DllImport("user32.dll")] static extern IntPtr GetTopWindow(IntPtr hwnd);
+  [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr hwnd, uint command);
   [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr hwnd, uint message, IntPtr w, IntPtr l);
   [DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hwnd, int command);
   public static List<object> Find(int[] pids) {
@@ -314,6 +325,15 @@ public static class LuminaWindows {
       return true;
     }, IntPtr.Zero);
     return windows;
+  }
+  public static IntPtr FirstVisibleWindow(int[] pids, IntPtr foreground) {
+    for (IntPtr hwnd = GetTopWindow(IntPtr.Zero); hwnd != IntPtr.Zero; hwnd = GetWindow(hwnd, 2)) {
+      int pid;
+      GetWindowThreadProcessId(hwnd, out pid);
+      if (IsWindowVisible(hwnd) && !IsIconic(hwnd) && (hwnd == foreground || Array.IndexOf(pids, pid) >= 0))
+        return hwnd;
+    }
+    return IntPtr.Zero;
   }
 }
 `;
@@ -337,8 +357,10 @@ ${nativeCode}
         if ($scoped.Contains($browser.ParentProcessId)) { $null = $scoped.Add($browser.ProcessId) }
       }
     } while ($count -ne $scoped.Count)
+    $foreground = [LuminaWindows]::GetForegroundWindow()
     @{
-      foregroundHwnd = [LuminaWindows]::GetForegroundWindow().ToInt64()
+      foregroundHwnd = $foreground.ToInt64()
+      firstVisibleHwnd = [LuminaWindows]::FirstVisibleWindow([int[]]@($scoped), $foreground).ToInt64()
       processes = @($browsers | Where-Object { $scoped.Contains($_.ProcessId) } | ForEach-Object {
         @{pid = $_.ProcessId; name = $_.Name}
       })
@@ -473,11 +495,14 @@ try {
   const duplicate = launch(duplicateFile, '--profile-dir', profile);
   await awaitExit(duplicate.child, 5000);
   assert.ok(!existsSync(duplicateFile), '第二实例不应启动 HTTP 服务');
+  let wakeState;
   const restored = await waitFor(async () => {
-    const state = await desktopState(profile);
-    return state.windows.find(window =>
-      window.hwnd === appWindow.hwnd && !window.minimized && (state.foregroundHwnd === 0 || window.foreground));
-  }, '重复启动恢复原窗口并置于前台');
+    wakeState = await desktopState(profile);
+    return wakeState.windows.find(window =>
+      window.hwnd === appWindow.hwnd && !window.minimized && (wakeState.foregroundHwnd === 0 || window.foreground));
+  }, '重复启动恢复原窗口并置于前台').catch(error => {
+    throw new Error(error.message + '\n恢复后的窗口状态 ' + JSON.stringify(wakeState));
+  });
   const health = await request(app.status.port, '/__lumina_health');
   assert.equal(JSON.parse(health.body).pid, app.child.pid);
   const beforeClose = await desktopState(profile);

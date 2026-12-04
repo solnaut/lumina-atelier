@@ -1,4 +1,4 @@
-import { blankAlbum, defaults, emptyCamera, emptyStory, filters, fontNames, hexColor, newId, passwordOK, safeAudio, safeImage, scenes, themeIds, dateValue } from '../model';
+import { blankAlbum, defaults, effects, emptyCamera, emptyStory, filters, fontNames, hexColor, newId, passwordOK, safeAudio, safeImage, scenes, themeIds, dateValue } from '../model';
 import type { Album, Photo } from '../model';
 
 const record = (value: unknown): Record<string, unknown> =>
@@ -36,6 +36,8 @@ export async function importProject(file: File): Promise<Album> {
     font: choice(mood.font, Object.keys(fontNames) as (keyof typeof fontNames)[], defaults.font),
     music: choice(mood.music, ['off', 'local', ...Object.keys(scenes) as (keyof typeof scenes)[]] as const, 'off'),
     accent: hexColor(mood.accent) ? mood.accent : '', grain: mood.grain === true,
+    effect: choice(mood.effect, Object.keys(effects) as (keyof typeof effects)[], defaults.effect),
+    slideshow: typeof mood.slideshow === 'boolean' ? mood.slideshow : defaults.slideshow,
     audio: safeAudio(mood.audio) ? mood.audio : '', audioName: string(mood.audioName, 256),
   };
   if (album.atmosphere.music === 'local' && !album.atmosphere.audio) album.atmosphere.music = 'off';

@@ -2,7 +2,7 @@ import { blankAlbum, emptyCamera } from '../model';
 import type { Album, Photo } from '../model';
 import { paintScene } from './demoArt';
 
-export type DemoId = 'coast' | 'vows';
+export type DemoId = 'coast' | 'vows' | 'grad';
 type Painter = (width: number, height: number) => {
   context: CanvasRenderingContext2D;
   encode: (quality: number) => string;
@@ -60,8 +60,9 @@ export function demoThumb(index: number) {
 
 export function createDemo(kind: DemoId, painter: Painter = browserPainter): Album {
   const wedding = kind === 'vows';
-  const album = blankAlbum(wedding ? '暮春之约 · 婚恋典藏纪念' : '阿那亚的夏末海风 · 三周年情侣旅行');
-  const indices = wedding ? [5, 4, 1, 6] : [0, 7, 1, 2, 3];
+  const graduation = kind === 'grad';
+  const album = blankAlbum(graduation ? '盛夏毕业礼 · 2026 届青春纪念' : wedding ? '暮春之约 · 婚恋典藏纪念' : '阿那亚的夏末海风 · 三周年情侣旅行');
+  const indices = graduation ? [1, 4, 3, 2, 7] : wedding ? [5, 4, 1, 6] : [0, 7, 1, 2, 3];
   album.photos = indices.map(index => {
     let data = cached.get(index);
     if (!data) {
@@ -84,6 +85,29 @@ export function createDemo(kind: DemoId, painter: Painter = browserPainter): Alb
     return { ...data, camera: { ...data.camera }, id: 'photo-' + index };
   });
   album.coverId = album.photos[0].id;
+  if (graduation) {
+    const notes = [
+      ['早课路上','学院林荫道','入学第一天，我们沿着树影去找教室。','毕业后，再一起走一次这条路吧。'],
+      ['绕路看花','校园花径','下课后特意绕远路，只为等这一树花开。','花开的时候记得给我发照片。'],
+      ['交稿那天','图书馆窗边','论文交出去的那一刻，冷掉的咖啡也变得很好喝。','辛苦啦，今晚可以早点睡。'],
+      ['毕业前夜','草坪放映场','散场以后谁也舍不得先走，我们就坐着等天亮。','下一次见面，再把故事接着讲。'],
+      ['沿路有风','毕业旅行','车窗外的晚霞逐渐变淡，大家开始约下一次见面的日子。','到新城市以后，记得报个平安。'],
+    ];
+    album.photos = album.photos.map((photo,i) => {
+      const [title,place,caption,secret] = notes[i];
+      return { ...photo,title,place,caption,secret,date:'2026-06-' + (20+i) };
+    });
+    album.theme = 'graduation-diploma';
+    album.atmosphere = { ...album.atmosphere, grain:true, music:'campus', effect:'confetti' };
+    album.story = {
+      ...album.story, title:'盛夏毕业礼', subtitle:'2026 届青春纪念', nameA:'林予夏',
+      institution:'拾光学院', honor:'视觉传达设计 · 2026 届', serialNo:'NO. 2026-LUMINA-061', signature:'拾光学院 · 2026 届同窗',
+      startDate:'2022-09-01',eventDate:'2026-06-24',location:'拾光学院',
+      intro:'谨纪念林予夏完成视觉传达设计专业的学习。愿你在新的地方继续好奇，继续认真地看身边的人和事。',
+      ending:'搬走那天，走廊里只剩行李箱的轱辘声。我们约好了，等校园的树再绿一次，就回来拍一张新合照。\n\n各自珍重，下次见。',
+    };
+    return album;
+  }
   album.theme = wedding ? 'wedding-cinema' : 'travel-passport';
   album.atmosphere = { ...album.atmosphere, grain: true, music: wedding ? 'piano' : 'sea' };
   album.story = {

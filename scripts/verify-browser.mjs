@@ -25,6 +25,100 @@ const attrs = async (page,selector,attribute,value) => page.waitForFunction(
 const shot = async (page,name) => {
   if (screenshots) await page.screenshot({path:path.join(screenshots,name + '.png'),animations:'disabled'});
 };
+const fits = (page,id) => page.evaluate(() => ({
+  width:innerWidth, content:document.documentElement.scrollWidth,
+})).then(({width,content}) => assert.ok(content<=width+1,id+' 溢出：'+content+' > '+width));
+
+async function newThemeTests(page,id) {
+  const click = selector => page.locator(selector).click();
+  if (id==='graduation-diploma') {
+    await click('[data-diploma-open]');
+    await shown(page,'[data-diploma-folder].is-open [data-diploma-message]');
+    await click('[data-stamp-btn]');
+    await shown(page,'[data-stamp].stamped');
+    await attrs(page,'[data-stamp-btn]','aria-pressed','true');
+    // A real click must paint a concentrated burst around the control.
+    const pixels = ({x,y}) => page.evaluate(({x,y}) => {
+      const canvas=document.querySelector('[data-fx]'), ratio=canvas.width/innerWidth;
+      const data=canvas.getContext('2d').getImageData(Math.round(x*ratio)-20,Math.round(y*ratio)-26,40,40).data;
+      let colored=0;
+      for (let i=3;i<data.length;i+=4) if (data[i]>170) colored++;
+      return colored;
+    },{x,y});
+    const celebrate=page.locator('[data-celebrate-btn]');
+    await celebrate.scrollIntoViewIfNeeded();
+    const box=await celebrate.boundingBox(), center={x:box.x+box.width/2,y:box.y+box.height/2};
+    assert.ok(await pixels(center)<45);
+    await page.mouse.click(center.x,center.y);
+    let burst=false;
+    for (let attempt=0;attempt<12 && !burst;attempt++) {
+      await page.evaluate(() => new Promise(requestAnimationFrame));
+      burst=await pixels(center)>45;
+    }
+    assert.ok(burst,'抛帽按钮须绘制礼花爆发');
+    await shot(page,'graduation-diploma-open-mobile');
+    await click('[data-diploma-close]');
+    await attrs(page,'[data-diploma-open]','aria-expanded','false');
+  } else if (id==='honor-certificate') {
+    await click('[data-cert-paper="emerald"]');
+    await attrs(page,'[data-certificate]','data-paper','emerald');
+    await page.locator('.honor-certificate').hover({position:{x:70,y:80}});
+    await page.waitForFunction(() => !!document.querySelector('.honor-certificate').style.getPropertyValue('--rx'));
+    await click('[data-cert-verify]');
+    await check(page,'[data-cert-status]','真迹已核验');
+    await shot(page,'honor-certificate-emerald-mobile');
+  } else if (id==='vinyl-record') {
+    const before=await page.locator('.vinyl-label').getAttribute('src');
+    await click('[data-track-step="1"]');
+    await attrs(page,'[data-track-item="1"]','aria-pressed','true');
+    await shown(page,'[data-track-lyric="1"]:not([hidden])');
+    assert.notEqual(await page.locator('.vinyl-label').getAttribute('src'),before);
+    await click('[data-vinyl-toggle]');
+    for (const part of ['vinyl','vinyl-arm','eq']) await shown(page,'[data-'+part+'].playing');
+    await click('[data-vinyl-toggle]');
+    await attrs(page,'[data-vinyl-toggle]','aria-pressed','false');
+  } else if (id==='magic-book') {
+    await click('[data-book-step="1"]');
+    await check(page,'[data-book-page-num]','02 /');
+    await shown(page,'[data-book-sheet].turning');
+    await click('[data-book-step="-1"]');
+    await check(page,'[data-book-page-num]','01 /');
+    await page.locator('[data-book]').focus();
+    await page.keyboard.press('ArrowRight');
+    await check(page,'[data-book-page-num]','02 /');
+    const spread = page.locator('[data-book-stack]');
+    await spread.scrollIntoViewIfNeeded();
+    const area = await spread.boundingBox();
+    await touchDrag(page,area.x+area.width*.67,area.y+Math.min(area.height*.45,180),-80,0);
+    await check(page,'[data-book-page-num]','03 /');
+    await shot(page,'magic-book-spread-mobile');
+  } else if (id==='holo-collector') {
+    await click('[data-pack-rip]');
+    await shown(page,'[data-pack].is-open');
+    await shown(page,'[data-pack-collection]');
+    await click('[data-holo-card]:first-child .holo-front');
+    await shown(page,'[data-holo-card].flipped');
+    await attrs(page,'[data-holo-card]:first-child [data-holo-back]','inert',null);
+    await click('[data-holo-foil="gold"]');
+    await attrs(page,'[data-holo]','data-foil','gold');
+    await page.locator('[data-holo-card].flipped [data-open-photo]').click();
+    await shown(page,'[data-viewer][open]');
+    await click('[data-view-close]');
+    await shot(page,'holo-collector-open-mobile');
+    await click('[data-pack-reset]');
+    await attrs(page,'[data-pack-collection]','hidden','');
+  } else if (id==='time-capsule') {
+    await click('[data-capsule-open]');
+    await shown(page,'[data-capsule].is-open');
+    await shown(page,'[data-capsule-archive]');
+    await click('[data-capsule-view="starmap"]');
+    await shown(page,'[data-capsule-map]');
+    await click('[data-capsule-star="1"]');
+    await shown(page,'[data-memory="1"].is-highlighted');
+    await click('[data-capsule-view="timeline"]');
+    await attrs(page,'[data-capsule-map]','hidden','');
+  }
+}
 
 async function touchDrag(page, x, y, dx, dy) {
   const protocol = await page.context().newCDPSession(page);
@@ -68,7 +162,7 @@ function wave() {
   return pcm;
 }
 
-async function fileTests(context, {allFiles,secureFile,demos}) {
+async function fileTests(context, {allFiles,blankFiles,secureFile,demos}) {
   const page=await context.newPage();
   const live = [];
   page.on('request',request => { if (/^https?:/i.test(request.url())) live.push(request.url()); });
@@ -77,13 +171,16 @@ async function fileTests(context, {allFiles,secureFile,demos}) {
   page.on('console',message=>{ if (message.type()==='error') errors.push(message.text()); });
   await context.setOffline(true);
   for (const [id, file] of allFiles) {
+    const dynamic = ['graduation-diploma','honor-certificate','vinyl-record','magic-book','holo-collector','time-capsule'].includes(id);
+    await page.emulateMedia({reducedMotion:dynamic ? 'no-preference' : 'reduce'});
     await page.setViewportSize({width:1280,height:880});
     await page.goto(fileURL(file));
     await check(page,'h1','暮春之约');
     await page.waitForFunction(() => [...document.images].some(image=>image.complete && image.naturalWidth>0));
+    await fits(page,id);
     await shot(page,id);
     await page.setViewportSize({width:390,height:844});
-    await page.waitForFunction(() => document.documentElement.scrollWidth <= innerWidth + 1);
+    await fits(page,id);
     if (id==='wedding-cinema') {
       await page.locator('[data-envelope]').click();
       await shown(page,'[data-envelope-letter]');
@@ -173,15 +270,44 @@ async function fileTests(context, {allFiles,secureFile,demos}) {
       await page.locator('[data-ink-button]').click();
       await attrs(page,'[data-gazette]','data-ink','mono');
     }
+    if (dynamic) await newThemeTests(page,id);
+    await fits(page,id);
+  }
+  for (const [id,file] of blankFiles) {
+    await page.setViewportSize({width:1280,height:880});
+    await page.goto(fileURL(file));
+    await shown(page,'h1');
+    assert.equal(await page.locator('[data-cinema-open]').count(),0);
+    await fits(page,id+' 空白桌面');
+    await page.setViewportSize({width:390,height:844});
+    await fits(page,id+' 空白手机');
   }
   await page.goto(fileURL(secureFile));
   await shown(page,'[data-gate]');
+  assert.equal(await page.locator('[data-fx],[data-cinema-open]').count(),0);
   await page.locator('input[type=password]').fill('9999');
   await page.locator('button[type=submit]').click();
   await check(page,'output','密码不匹配');
   await page.locator('input[type=password]').fill('0418');
   await page.locator('button[type=submit]').click();
   await check(page,'#album h1','暮春之约');
+  await shown(page,'[data-fx="petals"]');
+  await page.emulateMedia({reducedMotion:'no-preference'});
+  await page.locator('[data-cinema-open]').click();
+  await shown(page,'[data-cinema-show][open]');
+  await check(page,'[data-cinema-index]','1 /');
+  await page.keyboard.press('Space');
+  await check(page,'[data-cinema-play]','播放');
+  await page.locator('[data-cinema-step="1"]').click();
+  await check(page,'[data-cinema-index]','2 /');
+  await page.keyboard.press('ArrowLeft');
+  await check(page,'[data-cinema-index]','1 /');
+  await page.locator('[data-cinema-tempo]').selectOption('3000');
+  await page.locator('[data-cinema-play]').click();
+  await check(page,'[data-cinema-index]','2 /');
+  await shot(page,'cinema-mobile');
+  await page.keyboard.press('Escape');
+  await page.locator('[data-cinema-show]').waitFor({state:'hidden'});
   for (const {file} of demos) {
     await page.goto(fileURL(file));
     await shown(page,'#album h1');
@@ -217,7 +343,7 @@ async function studioTests(context,url) {
   await page.locator('.category-filters').getByRole('button',{name:'旅行纪实'}).click();
   assert.equal(await page.locator('.theme-card').count(),1);
   await page.locator('.category-filters').getByRole('button',{name:'全部'}).click();
-  assert.equal(await page.locator('.theme-card').count(),10);
+  assert.equal(await page.locator('.theme-card').count(),16);
   await page.getByRole('button',{name:'导出作品',exact:true}).click();
   await page.getByLabel('图像画质').selectOption('original');
   const exported = await Promise.all([
@@ -256,6 +382,9 @@ async function studioTests(context,url) {
   await frame.locator('[data-audio-toggle][aria-pressed="true"]').waitFor();
 
   await page.getByRole('button',{name:'故事',exact:true}).click();
+  await page.getByLabel('院校 / 机构').fill('拾光纪念馆');
+  await page.getByLabel('专业 / 荣誉称号').fill('三周年纪念');
+  await page.getByLabel('编号',{exact:true}).fill('LP-026');
   await page.getByRole('switch',{name:'开启纪念日彩蛋锁'}).check();
   await page.getByLabel('纪念日密码').fill('0823');
   await frame.locator('[data-gate]').waitFor();
@@ -271,12 +400,13 @@ async function studioTests(context,url) {
   const decoded=JSON.parse(data);
   assert.equal(decoded.album.photos[0].width,2200);
   assert.equal(decoded.album.story.password,'0823');
+  assert.equal(decoded.album.story.serialNo,'LP-026');
   await page.getByRole('button',{name:'打开本地作品库'}).click();
   await page.locator('.library-modal input[type=file]').setInputFiles({name:'旅程.lumina.json',mimeType:'application/json',buffer:data});
   await page.waitForFunction(() => !document.querySelector('.library-modal'));
   await frame.locator('[data-gate]').waitFor();
 
-  for (const layout of ['classic','instant','film']) {
+  for (const layout of ['classic','instant','film','diploma']) {
     await openExport();
     await page.getByRole('button',{name:/高清海报/}).click();
     await page.getByLabel('海报版式').selectOption(layout);
@@ -285,6 +415,7 @@ async function studioTests(context,url) {
     assert.equal(png.subarray(1,4).toString(),'PNG');
     assert.equal(png.readUInt32BE(16),2000);
     assert.ok(png.readUInt32BE(20)>1000);
+    if (layout==='diploma') assert.equal(png.readUInt32BE(20),2480);
     for(let i=8;i+12<=png.length;){
       const length=png.readUInt32BE(i),name=png.subarray(i+4,i+8).toString();
       assert.ok(!['tEXt','zTXt','iTXt','eXIf'].includes(name));
@@ -296,6 +427,7 @@ async function studioTests(context,url) {
   await page.getByRole('button',{name:/纪念画册/}).click();
   const [print]=await Promise.all([page.waitForEvent('popup'),page.getByRole('button',{name:'打开打印画册'}).click()]);
   await print.locator('html[data-print-ready="true"]').waitFor();
+  await check(print,'.cover-ceremony','拾光纪念馆 · 三周年纪念 · LP-026');
   assert.equal(await print.locator('.page').count(),decoded.album.photos.length+2);
   const pdf = await print.pdf({printBackground:true,preferCSSPageSize:true});
   assert.equal(pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)?.length,decoded.album.photos.length+2);
@@ -308,9 +440,41 @@ async function studioTests(context,url) {
   await page.getByRole('button',{name:'保存名称'}).click();
   await page.getByRole('button',{name:'删除 工作流核验副本'}).click();
   await page.getByRole('button',{name:'确认删除'}).click();
+  await page.getByRole('button',{name:/盛夏毕业礼/}).click();
+  await frame.locator('[data-diploma-folder]').waitFor();
+  await page.getByRole('button',{name:'氛围',exact:true}).click();
+  assert.equal(await page.getByLabel('动态氛围特效').inputValue(),'confetti');
+  assert.equal(await page.getByLabel('声景').inputValue(),'campus');
+  await frame.locator('[data-cinema-open]').waitFor();
+  await page.getByRole('switch',{name:'显示电影放映按钮'}).uncheck();
+  await frame.locator('[data-cinema-open]').waitFor({state:'detached'});
+  await page.getByRole('button',{name:'打开本地作品库'}).click();
   await page.getByRole('button',{name:'空白作品'}).click();
   await frame.locator('.empty-chapter').waitFor();
   assert.equal(await frame.locator('h1').textContent(),'未命名画册');
+  await page.evaluate(async album => {
+    const legacy = {...album,id:'legacy-album',story:{...album.story,title:'旧版画册',lock:false}};
+    for (const key of ['institution','honor','serialNo']) delete legacy.story[key];
+    for (const key of ['effect','slideshow']) delete legacy.atmosphere[key];
+    await new Promise((resolve,reject) => {
+      const request = indexedDB.open('lumina-atelier',1);
+      request.onerror = () => reject(request.error);
+      request.onsuccess = () => {
+        const db = request.result, transaction = db.transaction('albums','readwrite');
+        transaction.objectStore('albums').put(legacy);
+        transaction.oncomplete = () => { db.close(); resolve(); };
+        transaction.onabort = () => { db.close(); reject(transaction.error); };
+      };
+    });
+    localStorage.setItem('lumina-active',legacy.id);
+  },decoded.album);
+  await page.reload();
+  assert.equal(await frame.locator('h1').textContent(),'旧版画册');
+  await page.getByRole('button',{name:'故事',exact:true}).click();
+  for (const label of ['院校 / 机构','专业 / 荣誉称号','编号']) assert.equal(await page.getByLabel(label,{exact:true}).inputValue(),'');
+  await page.getByRole('button',{name:'氛围',exact:true}).click();
+  assert.equal(await page.getByLabel('动态氛围特效').inputValue(),'auto');
+  assert.equal(await page.getByRole('switch',{name:'显示电影放映按钮'}).isChecked(),true);
   assert.deepEqual(outside,[]);
   assert.deepEqual(errors,[]);
 }
@@ -323,11 +487,11 @@ export async function checkBrowser(input) {
     files.setDefaultTimeout(9000);
     await fileTests(files,input);
     await files.close();
-    console.log('浏览器离线通过 10 套桌面/手机布局、主题互动、密码锁和 2 个 file:// 成品');
+    console.log('浏览器离线通过 16 套桌面/手机布局（含空相册）、主题互动、电影放映、密码锁和 3 个 file:// 成品');
     const studio=await browser.newContext({viewport:{width:1440,height:930},acceptDownloads:true,reducedMotion:'reduce'});
     studio.setDefaultTimeout(10000);
     await studioTests(studio,input.url);
     await studio.close();
-    console.log('工作台通过作品库、自动保存、EXIF/2200 px、音频、预览一致性、三种 PNG、A4 打印和工程包往返');
+    console.log('工作台通过作品库、自动保存、EXIF/2200 px、音频、预览一致性、四种 PNG、A4 打印和工程包往返');
   } finally { await browser.close(); }
 }

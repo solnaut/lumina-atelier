@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUp, AudioLines, ChevronDown, CircleGauge, ClockArrowDown, GripVertical, ImagePlus, MapPin, Music2, Paintbrush, Star, Trash2, Upload, X } from 'lucide-react';
-import { coverOf, dateLabel, filters, fontNames, scenes } from '../model';
+import { coverOf, dateLabel, effects, filters, fontNames, scenes } from '../model';
 import type { Album, Atmosphere, Camera, Photo, Story } from '../model';
 import { preparePhoto, readAudio } from '../utils/images';
 
@@ -114,6 +114,9 @@ export function PhotoPanel({ album, edit, notify }: { album: Album; edit: Edit; 
 
 export function StoryPanel({ album, edit }: { album: Album; edit: Edit }) {
   const { story } = album;
+  const dateTitles = album.theme === 'time-capsule' ? ['封存日期','启封日期']
+    : album.theme === 'graduation-diploma' ? ['入学日期','颁发日期']
+    : ['相伴起始日',album.theme === 'honor-certificate' ? '颁发日期' : '婚礼 / 纪念日'];
   const change = (patch: Partial<Story>) => edit(item => ({ ...item, story: { ...item.story,...patch } }));
   return <div>
     <div className="section-label"><h2>故事文字</h2></div>
@@ -123,8 +126,8 @@ export function StoryPanel({ album, edit }: { album: Album; edit: Edit }) {
       <Field title="主角一">{line(story.nameA,value => change({nameA:value}),'姓名')}</Field>
       <Field title="主角二">{line(story.nameB,value => change({nameB:value}),'姓名')}</Field>
       <Field title="署名" wide>{line(story.signature,value => change({signature:value}),'留空时使用主角姓名')}</Field>
-      <Field title="相伴起始日">{line(story.startDate,value => change({startDate:value}),'','date')}</Field>
-      <Field title="婚礼 / 纪念日">{line(story.eventDate,value => change({eventDate:value}),'','date')}</Field>
+      <Field title={dateTitles[0]}>{line(story.startDate,value => change({startDate:value}),'','date')}</Field>
+      <Field title={dateTitles[1]}>{line(story.eventDate,value => change({eventDate:value}),'','date')}</Field>
       <Field title="地点">{line(story.location,value => change({location:value}),'城市或场景')}</Field>
       <Field title="天气">{line(story.weather,value => change({weather:value}),'晴、微雨…')}</Field>
       <Field title="出发地">{line(story.from,value => change({from:value}),'旅行起点')}</Field>
@@ -132,6 +135,15 @@ export function StoryPanel({ album, edit }: { album: Album; edit: Edit }) {
       <Field title="开篇寄语" wide>{block(story.intro,value => change({intro:value}),'故事从哪里开始？')}</Field>
       <Field title="落款情书 / 尾页结语" wide>{block(story.ending,value => change({ending:value}),'写下想留给下一次翻阅的话')}</Field>
     </div>
+    <fieldset className="ceremony-fields">
+      <legend>证书与仪式专属信息</legend>
+      <p>适用于毕业证、荣誉证、黑胶与时光胶囊。</p>
+      <div className="field-grid">
+        <Field title="院校 / 机构" wide>{line(story.institution,value => change({institution:value}),'院校、颁发机构或唱片厂牌')}</Field>
+        <Field title="专业 / 荣誉称号" wide>{line(story.honor,value => change({honor:value}),'院系专业、荣誉称号或证件副标')}</Field>
+        <Field title="编号" wide>{line(story.serialNo,value => change({serialNo:value}),'证书、唱片或胶囊编号')}</Field>
+      </div>
+    </fieldset>
     <div className="editor-section"><Toggle label="开启纪念日彩蛋锁" value={story.lock} change={value => change({lock:value})}/>
       {story.lock && <div className="field-grid lock-fields">
         <Field title="纪念日密码" wide><input type="password" value={story.password} inputMode="numeric" maxLength={8} placeholder="4–8 位数字"
@@ -172,6 +184,12 @@ export function MoodPanel({ album, edit, notify, themeAccent }: { album: Album; 
         {Object.entries(fontNames).map(([key,name])=><option key={key} value={key}>{name}</option>)}
       </select></Field>
       <Toggle label="胶片颗粒" value={atmosphere.grain} change={value => change({grain:value})}/>
+    </div>
+    <div className="editor-section">
+      <Field title="动态氛围特效"><select value={atmosphere.effect} onChange={event => change({effect:event.target.value as Atmosphere['effect']})}>
+        {Object.entries(effects).map(([key,name])=><option key={key} value={key}>{name}</option>)}
+      </select></Field>
+      <Toggle label="显示电影放映按钮" value={atmosphere.slideshow} change={value => change({slideshow:value})}/>
     </div>
     <div className="editor-section">
       <div className="editor-label"><Music2 size={14}/> 背景音乐</div>

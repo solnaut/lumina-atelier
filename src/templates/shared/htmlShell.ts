@@ -1,11 +1,13 @@
-import { filters, hexColor, passwordOK, safeAudio, safeImage } from '../../model';
-import type { Album } from '../../model';
+import { effects, filters, hexColor, passwordOK, safeAudio, safeImage } from '../../model';
+import type { Album, Effect, ThemeId } from '../../model';
 import { themeMap } from '..';
 import { brand, e, icon, makeView, safeJSON } from './parts';
 import { baseCss, fonts } from './baseCss';
 import sound from './sound.js?raw';
 import interactions from './interactions.js?raw';
 import stages from './stages.js?raw';
+import fxRuntime from './fx.js?raw';
+import ceremonies from './ceremonies.js?raw';
 import runtime from './runtime.js?raw';
 
 export type HTMLOptions = { includeAudio?: boolean; includeLock?: boolean };
@@ -15,7 +17,23 @@ const viewer = `<dialog class="viewer" data-viewer aria-label="照片灯箱"><di
 <div class="viewer-copy"><h2 data-view-title></h2><p data-view-detail></p><p data-view-caption></p><dl class="camera" data-view-camera></dl></div></dialog>`;
 const audioButton = `<button type="button" class="audio-toggle" data-audio-toggle aria-label="播放背景音乐" aria-pressed="false">${icon('music')}</button>`;
 const audioStatus = '<output class="audio-status" data-audio-status aria-live="polite" hidden></output>';
-const js = [sound, interactions, stages, runtime].join('\n').replace(/<\/script/gi, '<\\/script');
+const cinema = `<button type="button" class="cinema-toggle" data-cinema-open aria-label="开启电影放映">${icon('play')}</button>
+<dialog class="cinema-show" data-cinema-show aria-label="电影放映">
+  <div class="cinema-screen" data-cinema-screen></div>
+  <progress max="1" value="0" data-cinema-progress aria-label="当前照片放映进度"></progress>
+  <button type="button" data-cinema-close aria-label="关闭电影放映">${icon('close')}</button>
+  <div class="cinema-hud"><div class="cinema-caption"><span data-cinema-index></span><h2 data-cinema-title></h2>
+    <p data-cinema-detail></p><p data-cinema-caption></p></div>
+    <div class="cinema-controls"><button type="button" data-cinema-step="-1" aria-label="放映上一张">${icon('left')}</button>
+      <button type="button" data-cinema-play>暂停</button><button type="button" data-cinema-step="1" aria-label="放映下一张">${icon('right')}</button>
+      <label>节奏 <select data-cinema-tempo><option value="6000">慢享 6 秒</option><option value="4500" selected>标准 4.5 秒</option><option value="3000">轻快 3 秒</option></select></label></div></div>
+</dialog>`;
+const themeEffects: Partial<Record<ThemeId, Exclude<Effect, 'auto'>>> = {
+  'graduation-diploma':'confetti', 'honor-certificate':'stardust', 'holo-collector':'stardust',
+  'orbit-3d':'stardust', 'magic-book':'stardust', 'wedding-cinema':'petals', 'oriental-romance':'petals',
+  'kyoto-minimal':'petals', 'time-capsule':'aurora', 'vinyl-record':'bokeh', 'editorial-gallery':'bokeh',
+};
+const js = [sound, interactions, stages, fxRuntime, ceremonies, runtime].join('\n').replace(/<\/script/gi, '<\\/script');
 
 function base64(bytes: Uint8Array) {
   let binary = '';
@@ -42,10 +60,15 @@ export async function compileAlbum(album: Album, options: HTMLOptions = {}) {
   if (lock && !passwordOK(story.password)) throw new Error('开启彩蛋锁后，请填写 4–8 位数字密码。');
   const audio = options.includeAudio !== false && safeAudio(atmosphere.audio) ? atmosphere.audio : '';
   const music = atmosphere.music === 'local' && !audio ? 'off' : atmosphere.music;
-  const markup = theme.render(makeView(album)) + viewer + (music === 'off' ? '' : audioButton) + audioStatus;
+  const effect = Object.hasOwn(effects,atmosphere.effect) ? atmosphere.effect : 'auto';
+  const fx = effect === 'auto' ? (themeEffects[theme.id] ?? 'none') : effect;
+  const slideshow = atmosphere.slideshow !== false;
+  const markup = theme.render(makeView(album)) + viewer + (music === 'off' ? '' : audioButton) + audioStatus
+    + `<canvas class="fx-canvas" data-fx="${e(fx)}" aria-hidden="true"></canvas>`
+    + (slideshow && album.photos.length ? cinema : '');
   const payload = {
     photos: album.photos.map(p => ({ src: safeImage(p.src) ? p.src : '', title: p.title, date: p.date, place: p.place, caption: p.caption, camera: p.camera })),
-    music, audio,
+    music, audio, fx, slideshow,
   };
   const data = lock ? await encrypt({ ...payload, markup }, story.password) : payload;
   const accent = hexColor(atmosphere.accent) ? atmosphere.accent : theme.accent;

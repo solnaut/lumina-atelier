@@ -4,7 +4,9 @@ import { fonts } from '../templates/shared/baseCss';
 import { themeMap } from '../templates';
 import { loadImage } from './images';
 
-export const posterLayouts = { classic: '典藏画报长图', instant: '拍立得精选拼图', film: '35mm 胶片故事条' } as const;
+export const posterLayouts = {
+  classic: '典藏画报长图', instant: '拍立得精选拼图', film: '35mm 胶片故事条', diploma: '鎏金证书奖状',
+} as const;
 export type PosterLayout = keyof typeof posterLayouts;
 
 function lines(ctx: CanvasRenderingContext2D, text: string, width: number, maximum: number) {
@@ -50,7 +52,63 @@ async function cleanPng(blob: Blob) {
   return new Blob(parts, { type: 'image/png' });
 }
 
+async function encodePoster(canvas: HTMLCanvasElement) {
+  const png = await new Promise<Blob>((resolve,reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('无法生成海报。')), 'image/png'));
+  return cleanPng(png);
+}
+
+async function renderDiploma(album: Album) {
+  const { story, atmosphere } = album;
+  const width = 1000, height = 1240;
+  const canvas = document.createElement('canvas');
+  canvas.width = width*2; canvas.height = height*2;
+  const ctx = canvas.getContext('2d')!;
+  ctx.scale(2,2);
+  const gold = '#a57931', dark = '#392919';
+  const paper = ctx.createLinearGradient(80,50,900,1180);
+  paper.addColorStop(0,'#fff8e2'); paper.addColorStop(.48,'#fffdf4'); paper.addColorStop(1,'#ecdbb4');
+  ctx.fillStyle = paper; ctx.fillRect(0,0,width,height);
+  ctx.strokeStyle = gold; ctx.lineWidth = 5; ctx.strokeRect(33,33,width-66,height-66);
+  ctx.lineWidth = 1.5; ctx.strokeRect(46,46,width-92,height-92);
+  for (const [x,y,sx,sy] of [[56,56,1,1],[944,56,-1,1],[944,1184,-1,-1],[56,1184,1,-1]]) {
+    ctx.save(); ctx.translate(x,y); ctx.scale(sx,sy);
+    for (let i=0;i<4;i++) {
+      ctx.beginPath(); ctx.moveTo(0,30+i*14); ctx.quadraticCurveTo(25+i*5,25+i*5,30+i*14,0); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  function text(value: string, y: number, size: number, color: string, count = 1, maximum = 790) {
+    if (!value) return;
+    ctx.fillStyle = color; ctx.font = size+'px '+fonts[atmosphere.font]; ctx.textAlign = 'center';
+    lines(ctx,value,maximum,count).forEach((line,i) => ctx.fillText(line,width/2,y+i*size*1.16));
+  }
+  text('L U M I N A   A T E L I E R',109,21,gold);
+  text(story.institution || story.location || '拾光纪念馆',172,33,dark,2);
+  text(story.title || album.name,280,61,dark,2);
+  text(people(story),443,38,dark);
+  text(story.honor || story.subtitle,493,26,gold);
+  const cover = coverOf(album);
+  if (cover) {
+    ctx.strokeStyle = gold; ctx.lineWidth = 2; ctx.strokeRect(263,535,474,330);
+    ctx.fillStyle = '#fffaf0'; ctx.fillRect(270,542,460,316);
+    await drawPhoto(ctx,cover,280,552,440,296,filters[atmosphere.filter][1]);
+  }
+  text(story.intro,cover ? 916 : 642,23,dark,3);
+  text(story.serialNo || 'NO. LUMINA–001',1053,19,gold,1,455);
+  text([story.signature,dateLabel(story.eventDate || story.startDate)].filter(Boolean).join(' · '),1100,21,dark,1,500);
+  ctx.save(); ctx.translate(814,1058); ctx.rotate(-.14);
+  ctx.strokeStyle = '#a73129'; ctx.fillStyle = '#a73129';
+  for (const radius of [66,58]) {
+    ctx.lineWidth = radius===66 ? 4 : 1;
+    ctx.beginPath(); ctx.arc(0,0,radius,0,2*Math.PI); ctx.stroke();
+  }
+  ctx.font = '37px '+fonts.serif; ctx.textAlign = 'center'; ctx.fillText('印',0,13);
+  ctx.font = '13px Georgia'; ctx.fillText('LUMINA',0,34); ctx.restore();
+  return encodePoster(canvas);
+}
+
 export async function renderPoster(album: Album, layout: PosterLayout): Promise<Blob> {
+  if (layout === 'diploma') return renderDiploma(album);
   const { story, photos, atmosphere } = album;
   const width = 1000, margin = 64, dark = layout === 'film';
   const paper = dark ? '#191717' : layout === 'instant' ? '#b89a77' : '#f1e6d3';
@@ -118,6 +176,5 @@ export async function renderPoster(album: Album, layout: PosterLayout): Promise<
   }
   ctx.beginPath(); ctx.moveTo(margin,height-81); ctx.lineTo(width-margin,height-81); ctx.stroke();
   text(story.signature || '拾光画册工坊', margin,height-47,19,accent,fonts.handwritten);
-  const png = await new Promise<Blob>((resolve,reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error('无法生成海报。')), 'image/png'));
-  return cleanPng(png);
+  return encodePoster(canvas);
 }

@@ -13,9 +13,11 @@ export function printDocument(album: Album) {
   const { story, photos, atmosphere } = album;
   const title = e(story.title || album.name), dates = dateLabel(story.eventDate || story.startDate);
   const byline = [people(story), story.location, dates].filter(Boolean).map(e).join(' · ');
+  const ceremony = [story.institution, story.honor, story.serialNo].filter(Boolean).map(e);
   const total = photos.length + 2;
   const cover = '<section class="page cover">' + header + '<div class="cover-copy"><small>PRIVATE ALBUM / 私人收藏</small><h1>' + title
-    + '</h1><p>' + e(story.subtitle) + '</p></div><div class="plate">' + image(coverOf(album), '封面') + '</div><div class="byline">'
+    + '</h1><p>' + e(story.subtitle) + '</p>' + (ceremony.length ? '<p class="cover-ceremony">' + ceremony.join(' · ') + '</p>' : '')
+    + '</div><div class="plate">' + image(coverOf(album), '封面') + '</div><div class="byline">'
     + byline + '</div>' + pageNumber(1, total) + '</section>';
   const body = photos.map((p, i) => '<section class="page">' + header + '<div class="plate">' + image(p) + '</div><div class="photo-copy"><small>'
     + [dateLabel(p.date), p.place].filter(Boolean).map(e).join(' · ') + '</small><h2>' + e(p.title || '照片 ' + (i + 1))
@@ -32,6 +34,7 @@ footer{padding:3mm 0 0;border-bottom:0;border-top:.25mm solid #b9a890;margin-top
 h1,h2,p{margin:0}h1{font-size:39pt;line-height:1.12;margin:3mm 0}h2{font-size:24pt;line-height:1.18;margin:1.6mm 0 2mm}small{font:9pt Georgia,serif;letter-spacing:.11em;color:#765c45}.cover-copy{padding:6mm 0 2mm}
 .plate{height:151mm;padding:3mm;border:.25mm solid #c7b59e;display:grid;place-items:center;background:#f6f0e8}.cover .plate{height:142mm}.plate img{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0;filter:${filters[atmosphere.filter][1]}}
 .byline{letter-spacing:.13em;font-size:10pt;color:#765c45}.photo-copy{break-inside:auto}.closing>div{margin:auto 0;padding:8mm 0}.closing .prose+.prose{margin-top:6mm}.prose{white-space:pre-line}.prose p+p{margin-top:.75em}.sign{margin-top:12mm;text-align:right;font:15pt ${fonts.handwritten}}
+.cover-ceremony{color:#765c45;font-size:10pt;letter-spacing:.08em;margin-top:3mm}
 .print-actions{position:sticky;top:0;z-index:2;display:flex;justify-content:center;background:#2e2823;padding:.65rem}.print-actions button{background:#f0dfc1;color:#201812;border:0;padding:.55rem .85rem;cursor:pointer;font:13px system-ui}
 @media print{html,body{background:#fffdf8;print-color-adjust:exact;-webkit-print-color-adjust:exact}.print-actions{display:none}.page{margin:0;width:210mm}}
 @media screen and (max-width:650px){.page{padding:1rem;min-height:0;gap:1rem;margin:0 auto .6rem}.plate,.cover .plate{height:min(61vw,142mm)}h1{font-size:24pt}}
