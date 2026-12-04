@@ -12,7 +12,7 @@ const version = values.version ?? current.version;
 const notes = values.notes ?? '发布拾光画册工坊 Windows 和 Android 版本。';
 const tag = 'v' + version;
 assert(versionPattern.test(version) && version.split('.').every(part => Number.isSafeInteger(Number(part))), 'Use --version x.y.z');
-const git = (...args) => run('git', args, { capture: true }).stdout.trim();
+const git = (...args) => run('git', args, { capture: true }).stdout.trimEnd();
 assert.equal(git('branch', '--show-current'), 'main', 'Publish from main.');
 assert.match(git('remote', 'get-url', 'origin'), /^https:\/\/github\.com\/solnaut\/lumina-atelier(?:\.git)?$|^git@github\.com:solnaut\/lumina-atelier(?:\.git)?$/i);
 assert.equal(git('status', '--porcelain'), '', 'Commit the changes you want to publish before running release:publish.');
@@ -102,7 +102,7 @@ const notesFile = join(apps, '..', 'notes-' + tag + '.md');
 writeFileSync(notesFile, notes + '\n');
 
 if (versionChanged) {
-  assert(git('status', '--porcelain').split('\n').every(line => versionFiles.includes(line.slice(3))), 'Other files were changed during the build.');
+  assert(git('status', '--porcelain').split(/\r?\n/).every(line => versionFiles.includes(line.slice(3))), 'Other files were changed during the build.');
   run('git', ['commit', '-m', 'Release ' + tag, '--', ...versionFiles]);
   versionCommitted = true;
 }
