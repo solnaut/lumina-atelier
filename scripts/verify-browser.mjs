@@ -5,6 +5,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createCanvas } from '@napi-rs/canvas';
 import { chromium } from 'playwright-core';
+import { checkCuratedBrowser, checkCuratedFile } from './verify-curated.mjs';
 
 const browserPath = [
   process.env.LUMINA_BROWSER,
@@ -276,6 +277,7 @@ async function fileTests(context, {allFiles,blankFiles,secureFile,demos}) {
       await attrs(page,'[data-gazette]','data-ink','mono');
     }
     if (dynamic) await newThemeTests(page,id);
+    await checkCuratedFile(page,id);
     await fits(page,id);
   }
   for (const [id,file] of blankFiles) {
@@ -346,9 +348,9 @@ async function studioTests(context,url) {
   assert.equal(Math.round((await page.locator('iframe').boundingBox()).width),390);
   await page.getByRole('button',{name:'桌面',exact:true}).click();
   await page.locator('.category-filters').getByRole('button',{name:'旅行纪实'}).click();
-  assert.equal(await page.locator('.theme-card').count(),1);
+  assert.equal(await page.locator('.theme-card').count(),4);
   await page.locator('.category-filters').getByRole('button',{name:'全部'}).click();
-  assert.equal(await page.locator('.theme-card').count(),16);
+  assert.equal(await page.locator('.theme-card').count(),19);
   await page.getByRole('button',{name:'导出作品',exact:true}).click();
   await page.getByLabel('图像画质').selectOption('original');
   const exported = await Promise.all([
@@ -484,15 +486,170 @@ async function studioTests(context,url) {
   assert.deepEqual(errors,[]);
 }
 
+// Delay one real IndexedDB abort until the next action is queued. Each page
+// uses a fresh browser context; assertions read the library again after reload.
+async function autosaveTests(browser,url) {
+  const results = {};
+  for (const scenario of ['新版入队','删除成功','删除中切后台','删除失败','新建作品']) {
+    const page = await browser.newPage({ viewport:{width:1440,height:930}, reducedMotion:'reduce' });
+    page.setDefaultTimeout(10000);
+    const click = name => page.getByRole('button',{name,exact:true}).click();
+    const rename = async (from,to) => {
+      await click('重命名 '+from);
+      await page.getByLabel('作品名称').fill(to);
+      await click('保存名称');
+    };
+    const flush = () => page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+    try {
+      await page.goto(url);
+      await click('打开本地作品库');
+      await click('空白作品');
+      await click('打开本地作品库');
+      await page.evaluate(action => {
+        const store = IDBObjectStore.prototype, put = store.put;
+        store.put = function(...args) {
+          store.put = put;
+          const request = put.apply(this,args), tx = this.transaction;
+          tx.addEventListener('abort',event => {
+            event.stopImmediatePropagation();
+            window.finishAbort = () => tx.dispatchEvent(new Event('abort'));
+          },{once:true});
+          tx.abort();
+          return request;
+        };
+        if (action==='删除失败' || action==='删除中切后台') {
+          const remove = store.delete;
+          store.delete = function(id) {
+            store.delete = remove;
+            const request = remove.call(this,id);
+            if (action==='删除失败') this.transaction.abort();
+            else window.dispatchEvent(new Event('pagehide'));
+            return request;
+          };
+        }
+      },scenario);
+      await rename('未命名画册','初稿');
+      await flush();
+      await page.waitForFunction(() => !!window.finishAbort);
+      if (scenario==='新版入队') {
+        await rename('初稿','定稿');
+        await flush();
+      } else if (scenario==='新建作品') {
+        await click('空白作品');
+      } else {
+        await click('删除 初稿');
+        await click('确认删除');
+      }
+      await page.evaluate(() => window.finishAbort());
+      if (scenario==='删除失败') await shown(page,'.library-modal .error');
+      if (scenario==='删除成功') {
+        await page.locator('.library-modal .danger-btn').waitFor({state:'hidden'});
+        results['删除后无待保存作品'] = await page.locator('.save-state').textContent();
+      }
+      if (scenario==='新建作品') {
+        await page.locator('.library-modal').waitFor({state:'hidden'});
+        results['仍有未保存的作品'] = await page.locator('.save-state').textContent();
+        await flush();
+        await check(page,'.save-state','已保存至本机');
+      } else {
+        // Adding an album flushes pending retries and waits for the write queue.
+        await click('空白作品');
+        await page.locator('.library-modal').waitFor({state:'hidden'});
+      }
+      await page.reload();
+      await click('打开本地作品库');
+      await shown(page,'.library-list');
+      const names = await page.locator('.library-open strong').allTextContents();
+      results[scenario] = names.filter(name => name==='初稿' || name==='定稿');
+    } finally { await page.close(); }
+  }
+  assert.deepEqual(results,{
+    '新版入队':['定稿'], '删除成功':[], '删除中切后台':[], '删除失败':['初稿'],
+    '删除后无待保存作品':'已保存至本机', '仍有未保存的作品':'本地保存失败', '新建作品':['初稿'],
+  });
+}
+
+async function audioExportTests(browser,url) {
+  const page=await browser.newPage({acceptDownloads:true,viewport:{width:1440,height:930}});
+  page.setDefaultTimeout(10000);
+  const click=name=>page.getByRole('button',{name,exact:true}).click();
+  const download=async name=>{
+    const [file]=await Promise.all([page.waitForEvent('download'),click(name)]);
+    return downloadBuffer(file);
+  };
+  const bytes=wave(), track='data:audio/wav;base64,'+bytes.toString('base64');
+  const results={};
+  async function exportScene(scene, optOut=false) {
+    await page.getByLabel('声景').selectOption(scene);
+    const preview=await page.waitForFunction(expected=>{
+      const source=document.querySelector('iframe')?.srcdoc;
+      if (!source) return;
+      const node=new DOMParser().parseFromString(source,'text/html').getElementById('album-data');
+      const data=JSON.parse(node.textContent);
+      return data.music===expected && data;
+    },scene).then(handle=>handle.jsonValue());
+    await click('导出作品');
+    const embed=page.getByLabel('内嵌本地音频');
+    if (optOut) await embed.uncheck();
+    const checked=await embed.isChecked(), enabled=await embed.isEnabled();
+    const html=(await download('下载互动网页')).toString('utf8');
+    const music=await page.evaluate(source=>{
+      const doc=new DOMParser().parseFromString(source,'text/html');
+      return JSON.parse(doc.getElementById('album-data').textContent).music;
+    },html);
+    assert.equal(music,optOut?'off':scene);
+    results[optOut?'optOut':scene]={checked,enabled,preview:preview.audio===track,download:html.includes(track)};
+  }
+  try {
+    await page.goto(url);
+    await click('打开本地作品库');
+    await click('空白作品');
+    await click('氛围');
+    await page.locator('input[accept=".mp3,.m4a,.ogg,.wav"]').setInputFiles({
+      name:'本地配乐.wav',mimeType:'audio/wav',buffer:bytes,
+    });
+    await check(page,'.sound-upload','本地配乐.wav');
+    await exportScene('local',true);
+    await exportScene('off');
+    await exportScene('sea');
+
+    // The editable project must still retain the unused recording for later use.
+    await click('导出作品');
+    await page.getByRole('button',{name:/工程包/}).click();
+    const project=await download('下载工程包');
+    assert.equal(JSON.parse(project).album.atmosphere.audio,track);
+    await click('打开本地作品库');
+    await page.locator('.library-modal input[type=file]').setInputFiles({
+      name:'离线测试.lumina.json',mimeType:'application/json',buffer:project,
+    });
+    await page.locator('.library-modal').waitFor({state:'hidden'});
+    await click('氛围');
+    assert.equal(await page.getByLabel('声景').inputValue(),'sea');
+    await exportScene('local');
+    assert.deepEqual(results,{
+      optOut:{checked:false,enabled:true,preview:true,download:false},
+      off:{checked:false,enabled:false,preview:false,download:false},
+      sea:{checked:false,enabled:false,preview:false,download:false},
+      local:{checked:true,enabled:true,preview:true,download:true},
+    });
+  } finally { await page.close(); }
+}
+
 export async function checkBrowser(input) {
   if (screenshots) await mkdir(screenshots,{recursive:true});
   const browser=await chromium.launch({executablePath:browserPath,headless:true,args:['--disable-background-networking','--no-first-run']});
   try {
+    await checkCuratedBrowser(browser,input.url);
+    console.log('三款本期精选互动、HTML 原画质一致性与经典工程回读通过');
+    await audioExportTests(browser,input.url);
+    console.log('音频通过静音、内置声景、取消内嵌以及工程包恢复后重新选用');
+    await autosaveTests(browser,input.url);
+    console.log('作品库通过保存失败后新版入队、删除成功与失败、新建作品和重试');
     const files=await browser.newContext({viewport:{width:1280,height:880},hasTouch:true,reducedMotion:'reduce'});
     files.setDefaultTimeout(9000);
     await fileTests(files,input);
     await files.close();
-    console.log('浏览器离线通过 16 套桌面/手机布局（含空相册）、主题互动、电影放映、密码锁和 3 个 file:// 成品');
+    console.log('浏览器离线通过 21 套桌面/手机布局（含空相册）、主题互动、电影放映、密码锁和 3 个 file:// 成品');
     const studio=await browser.newContext({viewport:{width:1440,height:930},acceptDownloads:true,reducedMotion:'reduce'});
     studio.setDefaultTimeout(10000);
     await studioTests(studio,input.url);

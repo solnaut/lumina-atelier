@@ -1,0 +1,68 @@
+{
+  "id": "time-capsule",
+  "title": "十年后，再冲这一卷",
+  "subtitle": "2016 年夏天，骑到湖边的那天",
+  "intro": "搬家时翻出一个铁盒。盖子上是你的字：「2026 年 7 月 18 日再打开。」",
+  "ending": "我把最后一张发给你。三分钟后，你回：「明天还走老路吗？」",
+  "signature": "那个总骑在你后面的人",
+  "cover": 0,
+  "from": "十年前的我们",
+  "to": "十年后的我们",
+  "eventDate": "2026-07-18",
+  "startDate": "2016-07-18",
+  "location": "湖边老路",
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "那台旧相机",
+      "caption": "那年夏天，我们约好把最后一卷留给十年后的自己。",
+      "place": "2016 · 出发前",
+      "author": "Mitchell Hollander",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Developing_Film_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@mitchellsh",
+      "originalUrl": "https://images.unsplash.com/photo-1486574655068-162e94137442?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Developing Film (Unsplash).jpg"
+    },
+    {
+      "file": "02.webp",
+      "title": "开盒",
+      "caption": "十年到了。盒子里那卷胶片，我今天才拿去冲洗。",
+      "place": "2026 · 冲印店",
+      "author": "Jakob Owens",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Film_-_A_Dying_Art_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@jakobowens1",
+      "originalUrl": "https://images.unsplash.com/photo-1493156624194-053884f699d4?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Film - A Dying Art (Unsplash).jpg"
+    },
+    {
+      "file": "03.webp",
+      "title": "倒数第二张",
+      "caption": "光从树缝里穿过。我终于想起那天为什么骑得那么慢。",
+      "place": "林间小路",
+      "author": "Alphacolor 13",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bicycle_in_Vietnam_forest_trail_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@duck58cth",
+      "originalUrl": "https://images.unsplash.com/photo-1478278307695-d63046a5becb?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Bicycle in Vietnam forest trail (Unsplash).jpg"
+    },
+    {
+      "file": "04.webp",
+      "title": "最后一张",
+      "caption": "我想拍下你在湖边等我的样子。",
+      "place": "湖边",
+      "author": "Paul Hansa",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Silhouette_and_bicycle_by_lake_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@bigcookie",
+      "originalUrl": "https://images.unsplash.com/photo-1481224762286-3301e82c6327?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Silhouette and bicycle by lake (Unsplash).jpg"
+    }
+  ]
+}

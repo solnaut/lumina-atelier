@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Aperture, ArrowUpRight, BookOpenText, ChevronDown, CircleCheck, FolderClosed, Grid2X2, Images, LockKeyhole, Maximize, Minimize, Monitor, RotateCcw, ShieldCheck, SlidersHorizontal, Smartphone } from 'lucide-react';
+import { Aperture, Clapperboard, ArrowUpRight, BookOpenText, ChevronDown, CircleCheck, FolderClosed, Grid2X2, Images, LockKeyhole, Maximize, Minimize, Monitor, RotateCcw, ShieldCheck, SlidersHorizontal, Smartphone } from 'lucide-react';
 import { blankAlbum, passwordOK } from './model';
 import type { Album } from './model';
 import { themes, themeMap } from './templates';
@@ -25,7 +25,7 @@ const tabs = [
   { id:'mood', label:'氛围', glyph:SlidersHorizontal },
 ] as const;
 
-function Preview({ album, full, toggle }: { album: Album; full: boolean; toggle: () => void }) {
+function Preview({ album, full, toggle, film }: { film:()=>void; album: Album; full: boolean; toggle: () => void }) {
   const [html,setHTML] = useState(''), [problem,setProblem] = useState('');
   const [device,setDevice] = useState<'desktop'|'mobile'>('desktop');
   const [restart,setRestart] = useState(0);
@@ -66,14 +66,14 @@ function Preview({ album, full, toggle }: { album: Album; full: boolean; toggle:
         {problem && <div className="preview-problem" role="status">{problem}</div>}
       </div>
     </div>
-    <div className="stage-foot"><span><ShieldCheck size={13}/> 本地离线预览</span><span>{device==='mobile'?'390 px · 手机视窗':'桌面视窗'} <i></i> {album.photos.length} 张照片</span></div>
+    <div className="stage-foot"><span><ShieldCheck size={13}/> 本地离线预览</span><button type="button" className="film-shortcut" onClick={film}><Clapperboard size={13}/>预览短片</button><span>{device==='mobile'?'390 px · 手机视窗':'桌面视窗'} <i></i> {album.photos.length} 张照片</span></div>
   </main>;
 }
 
 function App() {
   const [toast,setToast] = useState('');
   const [tab,setTab] = useState<typeof tabs[number]['id']>('themes');
-  const [modal,setModal] = useState<'library'|'export'|null>(null);
+  const [modal,setModal] = useState<'library'|'export'|'film'|null>(null);
   const [full,setFull] = useState(false);
   const library = useLibrary(setToast);
   const {album} = library;
@@ -112,10 +112,10 @@ function App() {
           {tab==='mood' && <MoodPanel album={album} edit={edit} notify={setToast} themeAccent={theme.accent}/>}
         </div>
       </aside>}
-      <Preview key={album.id} album={album} full={full} toggle={() => setFull(value => !value)}/>
+      <Preview film={()=>setModal('film')} key={album.id} album={album} full={full} toggle={() => setFull(value => !value)}/>
     </div> : <main className="workbench-loading"><Aperture size={40} strokeWidth={1.2}/><p>{library.ready?'请选择一本画册':library.saved}</p></main>}
     <AppUpdater/>
-    {album && modal==='export' && <ExportModal album={album} close={() => setModal(null)} notify={setToast}/>}
+    {album && (modal==='export'||modal==='film') && <ExportModal initialFilm={modal==='film'} album={album} close={() => setModal(null)} notify={setToast}/>}
     {album && modal==='library' && <LibraryModal albums={library.albums} active={album} close={() => setModal(null)} open={library.open} create={create} copy={library.copy}
       rename={(item,name) => library.commit(item.id,value => ({...value,name}))} remove={library.remove} import={async file => {await library.add(await importProject(file));setTab('themes');setToast('工程包已恢复到作品库');}}/>}
     {toast && <div className="toast" role="status">{toast}</div>}

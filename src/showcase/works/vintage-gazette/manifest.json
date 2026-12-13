@@ -1,0 +1,71 @@
+{
+  "id": "vintage-gazette",
+  "title": "电报里少了两秒",
+  "subtitle": "飞行史回看｜1903 年 12 月 17 日",
+  "intro": "那天，赖特兄弟飞了四次。给父亲报喜的电报上，最长的一次却少了两秒。把旧底片按年份排开，先从一间车铺看起。",
+  "ending": "那两秒丢在了电报的转发途中。末尾还捎来一句话：圣诞节回家。",
+  "signature": "拾光历史副刊｜美国国会图书馆藏",
+  "location": "美国 · 戴顿与基蒂霍克",
+  "eventDate": "1903-12-17",
+  "cover": 2,
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "自行车铺的后间",
+      "caption": "1897 年，奥维尔和儿时玩伴埃德温·赛恩斯在自行车铺里锉着车架。墙上挂着成排的工具。",
+      "place": "俄亥俄州 · 戴顿",
+      "workTitle": "[Orville Wright and Edwin H. Sines, neighbor and boyhood friend, filing frames in the back of the Wright bicycle shop]",
+      "author": "Wilbur Wright / Orville Wright（馆藏归属）",
+      "sourceUrl": "https://www.loc.gov/item/2001696436/",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "institution": "Library of Congress（美国国会图书馆）",
+      "creditLine": "Prints and Photographs Division, LC-DIG-ppprs-00541",
+      "originalUrl": "https://tile.loc.gov/storage-services/master/pnp/ppprs/00500/00541u.tif"
+    },
+    {
+      "file": "02.webp",
+      "title": "一扇敞开的棚门",
+      "caption": "1903 年 10 月，兄弟俩在海边营地装配飞行器。棚门大开，一片机翼几乎铺满地面。",
+      "place": "北卡罗来纳州 · 基蒂霍克",
+      "workTitle": "[Wilbur and Orville assembling the 1903 machine in the new camp building at Kill Devil Hills. Kitty Hawk, North Carolina]",
+      "author": "Wilbur Wright / Orville Wright（馆藏归属）",
+      "sourceUrl": "https://www.loc.gov/item/2001696586/",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "institution": "Library of Congress（美国国会图书馆）",
+      "creditLine": "Prints and Photographs Division, LC-DIG-ppprs-00656",
+      "originalUrl": "https://tile.loc.gov/storage-services/master/pnp/ppprs/00600/00656u.tif"
+    },
+    {
+      "file": "03.webp",
+      "title": "离地的十二秒",
+      "caption": "12 月 17 日，奥维尔完成当天第一次飞行：12 秒，120 英尺。底片右边跟着跑的人是哥哥威尔伯。",
+      "place": "北卡罗来纳州 · 基蒂霍克",
+      "workTitle": "[First flight, 120 feet in 12 seconds, 10:35 a.m.; Kitty Hawk, North Carolina]",
+      "author": "John T. Daniels（按下快门），Orville Wright（架设相机）",
+      "sourceUrl": "https://www.loc.gov/item/00652085/",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "institution": "Library of Congress（美国国会图书馆）",
+      "creditLine": "Prints and Photographs Division, LC-DIG-ppprs-00626",
+      "originalUrl": "https://tile.loc.gov/storage-services/master/pnp/ppprs/00600/00626u.tif",
+      "date": "1903-12-17"
+    },
+    {
+      "file": "04.webp",
+      "title": "请看圈里的 57",
+      "caption": "第四次换威尔伯驾驶，飞了 59 秒。再看电报倒数第二行，传到父亲手里的数字却是 57。",
+      "place": "基蒂霍克 → 戴顿",
+      "workTitle": "Telegram, Orville Wright to Bishop Milton Wright announcing the first successful powered flight, 17 December [1903].",
+      "author": "Orville Wright（电文）",
+      "sourceUrl": "https://www.loc.gov/item/mcc.061/",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "institution": "Library of Congress（美国国会图书馆）",
+      "creditLine": "Manuscript Division, Wilbur and Orville Wright Papers",
+      "originalUrl": "https://tile.loc.gov/image-services/iiif/service:mss:mssmcc:061:0001/full/pct:50/0/default.jpg",
+      "date": "1903-12-17"
+    }
+  ]
+}

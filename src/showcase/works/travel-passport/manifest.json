@@ -1,0 +1,80 @@
+{
+  "id": "travel-passport",
+  "title": "这张票坐到海边",
+  "subtitle": "镰仓站 → 江之岛站 · 江之电",
+  "intro": "本来只想坐一趟小电车。买完票，我在本子上画了两格：第一格贴车票，第二格留给今天最喜欢的颜色。",
+  "ending": "回程翻开本子，第二格还是空的。索性把票根往旁边挪了挪，画上了一整条海岸线。",
+  "signature": "湘南慢车 · 靠窗座",
+  "location": "日本 · 湘南",
+  "from": "镰仓站",
+  "to": "江之岛站",
+  "weather": "晴，有海风",
+  "cover": 2,
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "出发，蓝屋顶",
+      "caption": "站前摊开本子，刚画一笔就听见催促声。好，先上车，屋顶的蓝记下了。",
+      "place": "镰仓站西口",
+      "author": "Syced",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kamakura_near_station's_West_exit_-16418.jpeg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Kamakura_near_station%27s_West_exit_-16418.jpeg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Syced",
+      "workTitle": "Kamakura near station's West exit -16418.jpeg"
+    },
+    {
+      "file": "02.webp",
+      "title": "有个空位",
+      "caption": "车门一开，两排椅子绿得发亮。我们挑了对面的位置，约好谁先看见海，谁就敲一下窗。",
+      "place": "江之电车厢",
+      "author": "MaedaAkihiko",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Enoden_Series700-702_Inside.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Enoden_Series700-702_Inside.jpg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:MaedaAkihiko",
+      "workTitle": "Enoden Series700-702 Inside.jpg"
+    },
+    {
+      "file": "03.webp",
+      "title": "到站后往海边走",
+      "caption": "一路走到沙滩上，才发现海水有这么多种蓝。远处那座小岛，刚好一只手就能盖住。",
+      "place": "片濑西滨",
+      "author": "Syced",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sunny_December_2023,_Katase_Nishihama_beach,_seen_from_Enoshima_Aquarium.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/67/Sunny_December_2023%2C_Katase_Nishihama_beach%2C_seen_from_Enoshima_Aquarium.jpg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Syced",
+      "workTitle": "Sunny December 2023, Katase Nishihama beach, seen from Enoshima Aquarium.jpg"
+    },
+    {
+      "file": "04.webp",
+      "title": "走到对岸",
+      "caption": "站在岛上回头看，刚才走过的沙滩细成一条线。脚边的礁石倒先被夕阳晒成了金色。",
+      "place": "江之岛",
+      "author": "Syced",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Katase_Enoshima_West_Beach,_seen_from_Enoshima's_%E5%A4%A7%E9%BB%92%E3%81%AE%E9%BC%BB.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Katase_Enoshima_West_Beach%2C_seen_from_Enoshima%27s_%E5%A4%A7%E9%BB%92%E3%81%AE%E9%BC%BB.jpg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Syced",
+      "workTitle": "Katase Enoshima West Beach, seen from Enoshima's 大黒の鼻.jpg"
+    },
+    {
+      "file": "05.webp",
+      "title": "再等一班车",
+      "caption": "太阳还剩一小点。我们说好等它彻底落下去，再往车站走。",
+      "place": "江之岛海边",
+      "author": "Trần Nguyễn Minh Huy",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Enoshima_Beach.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Enoshima_Beach.jpg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Tr%E1%BA%A7n_Nguy%E1%BB%85n_Minh_Huy",
+      "workTitle": "Enoshima Beach.jpg"
+    }
+  ]
+}

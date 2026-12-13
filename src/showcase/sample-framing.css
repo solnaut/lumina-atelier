@@ -1,0 +1,12 @@
+/* Sample-only corrections. The two figures on the garden path occupy x=.65–.88. */
+@media (max-width:680px){
+  .theme-wedding-cinema .cinema-hero>.cover-art{object-position:91% 47%}
+  .theme-wedding-cinema .cinema-type{align-self:start;padding:clamp(28px,7svh,70px) 8px 16px}
+  .theme-wedding-cinema .cinema-type svg{margin:.8rem auto .4rem}
+  .theme-wedding-cinema .cinema-sub{margin:.8rem auto 0;letter-spacing:.09em}
+  .theme-wedding-cinema .seal-trigger{position:absolute;bottom:53px;left:19px;background:#261814c9}
+  .theme-wedding-cinema .cinema-hero::before{background:linear-gradient(180deg,#24190e96,transparent 64%,#25180ba8)}
+}
+
+/* The sedan chair opens on the left third of the photograph. */
+.theme-oriental-romance .red-frame>.album-photo{object-position:18% 42%}

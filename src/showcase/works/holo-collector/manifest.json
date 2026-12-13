@@ -1,0 +1,64 @@
+{
+  "id": "holo-collector",
+  "title": "星云图鉴：第一套",
+  "subtitle": "红外星光收藏卡 · 近处到远方",
+  "intro": "斯皮策望远镜把看不见的红外光记录下来。翻开卡册，找找藏在星云里的四种形状。",
+  "ending": "翻到最后一张，我们已经望到了约十六万光年外。",
+  "signature": "夜航观测社",
+  "cover": 0,
+  "location": "南北星空",
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "螺旋星云 · 虹膜",
+      "caption": "沿着青绿色的光圈看，一条条红尾巴正向外散开。",
+      "place": "宝瓶座 · NGC 7293",
+      "author": "NASA/JPL-Caltech/J. Hora (Harvard-Smithsonian CfA)",
+      "sourceUrl": "https://www.spitzer.caltech.edu/image/ssc2006-01a1-infrared-helix",
+      "license": "Public Domain (NASA)",
+      "licenseUrl": "https://www.spitzer.caltech.edu/page/image-use-policy",
+      "authorUrl": "https://www.spitzer.caltech.edu/",
+      "originalUrl": "https://www.spitzer.caltech.edu/system/avm_images/binaries/1533/jpg_original/ssc2006-01a1.jpg?1603802465",
+      "workTitle": "Infrared Helix"
+    },
+    {
+      "file": "02.webp",
+      "title": "环状星云 · 山茶",
+      "caption": "亮环外还有一层淡淡的花瓣，是恒星抛出的气体。",
+      "place": "天琴座 · M57",
+      "author": "NASA/JPL-Caltech/J. Hora (Harvard-Smithsonian CfA)",
+      "sourceUrl": "https://www.spitzer.caltech.edu/image/ssc2005-07a1-infrared-ring-nebula",
+      "license": "Public Domain (NASA)",
+      "licenseUrl": "https://www.spitzer.caltech.edu/page/image-use-policy",
+      "authorUrl": "https://www.spitzer.caltech.edu/",
+      "originalUrl": "https://www.spitzer.caltech.edu/system/avm_images/binaries/1403/jpg_original/ssc2005-07a1.jpg?1603784117",
+      "workTitle": "Infrared Ring Nebula"
+    },
+    {
+      "file": "03.webp",
+      "title": "三叶星云 · 火种",
+      "caption": "放大那片金黄色的云，红黄光点里藏着刚诞生的星。",
+      "place": "人马座 · M20",
+      "author": "NASA/JPL-Caltech/J. Rho (SSC/Caltech)",
+      "sourceUrl": "https://www.spitzer.caltech.edu/image/ssc2005-02a2-spitzer-irac-mips-view-of-the-trifid-nebula",
+      "license": "Public Domain (NASA)",
+      "licenseUrl": "https://www.spitzer.caltech.edu/page/image-use-policy",
+      "authorUrl": "https://www.spitzer.caltech.edu/",
+      "originalUrl": "https://www.spitzer.caltech.edu/system/avm_images/binaries/1369/jpg_original/ssc2005-02a2.jpg?1603792658",
+      "workTitle": "Spitzer/IRAC+MIPS View of the Trifid Nebula"
+    },
+    {
+      "file": "04.webp",
+      "title": "蜘蛛星云 · 丝网",
+      "caption": "蓝色尘埃织成网，红色的地方藏着炽热的气体。",
+      "place": "大麦哲伦云 · 30 Doradus",
+      "author": "NASA/JPL-Caltech",
+      "sourceUrl": "https://www.spitzer.caltech.edu/image/ssc2020-06a-tarantula-nebula-spitzer-2-color-image",
+      "license": "Public Domain (NASA)",
+      "licenseUrl": "https://www.spitzer.caltech.edu/page/image-use-policy",
+      "authorUrl": "https://www.spitzer.caltech.edu/",
+      "originalUrl": "https://www.spitzer.caltech.edu/system/avm_images/binaries/6719/jpg_original/ssc2020-06a.jpg?1603798676",
+      "workTitle": "Tarantula Nebula Spitzer 2-Color Image"
+    }
+  ]
+}

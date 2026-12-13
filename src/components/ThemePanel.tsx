@@ -1,41 +1,98 @@
-import { useEffect, useState } from 'react';
-import { Check, Sparkles } from 'lucide-react';
-import { themes } from '../templates';
+import { useState } from 'react';
+import { Check, Eye, ChevronRight } from 'lucide-react';
+import { creationThemes, featuredThemes, themeMap } from '../templates';
 import type { Album, ThemeId } from '../model';
-import { demoThumb, preloadDemoArt } from '../utils/demoContent';
+import { editionFor, swatch } from '../showcase/catalogue';
+import type { Edition } from '../showcase/catalogue';
+import { SampleRoom } from '../showcase/SampleRoom';
+import { travelGroups } from '../utils/filmJourneys';
 
-const categories = ['全部','毕业纪念','证书票券','婚恋浪漫','情侣日常','旅行纪实','艺术展览','创意互动','潮玩收藏','摄影纪实'];
-const examples: Record<ThemeId, number[]> = {
-  'wedding-cinema':[5], 'oriental-romance':[4], 'polaroid-desk':[0,3,4], 'editorial-gallery':[2,6,1],
-  'travel-passport':[7], 'orbit-3d':[6,2,0], 'film-darkroom':[2,7,3], 'pocket-memory-os':[4],
-  'kyoto-minimal':[1,4,7], 'vintage-gazette':[3,6,0],
-  'graduation-diploma':[1], 'honor-certificate':[5], 'vinyl-record':[7],
-  'magic-book':[3], 'holo-collector':[2,4,6], 'time-capsule':[2],
+const categories = ['全部','本期精选',...new Set(creationThemes.map(theme => theme.category))];
+const books = creationThemes.map(theme=>editionFor(theme.id)).filter((book):book is Edition=>!!book);
+const travelIds=['night-radio','mist-notebook','travel-passport','field-atlas'] as const;
+const journeys=travelIds.map(id=>themeMap[id]);
+const travelBooks=travelIds.map(editionFor).filter((book):book is Edition=>!!book);
+const approaches:Partial<Record<ThemeId,string>>={
+  'night-radio':'拨频 · 街口 → 霓虹 → 归途',
+  'mist-notebook':'翻页 · 远望 → 近观 → 停留',
+  'travel-passport':'车票 · 出发地与明信片',
+  'field-atlas':'采集 · 用地点串成章节',
 };
+const miniCount:Partial<Record<ThemeId,number>> = {
+  'polaroid-desk':3,'editorial-gallery':3,'film-darkroom':3,'kyoto-minimal':3,'vintage-gazette':3,
+  'holo-collector':3,'photo-duet':2,'comic-studio':3,'field-atlas':2,'night-radio':2,'mist-notebook':2,
+};
+
+function layoutHint(album: Album) {
+  const count = album.photos.length;
+  if (album.theme==='night-radio'||album.theme==='mist-notebook') {
+    const name=album.theme==='night-radio'?'调频':'翻页';
+    const split=travelGroups(count).map(shots=>shots.length);
+    return count<2?'按照片顺序分幕。添加到 3 张，就能体验完整三幕。':
+      '按顺序分 '+split.length+' 幕（'+split.join(' / ')+' 张）。在「照片」里调整顺序，'+name+'或左右滑动切幕。';
+  }
+  if (album.theme==='photo-duet') {
+    if (count<2) return '选两张照片就能拖动对照，单张也会完整保留。';
+    return '按照片顺序组成 '+Math.floor(count/2)+' 组对照'+(count%2?'，末张单独展示。':'。')+'在「照片」里调整配对。';
+  }
+  if (album.theme==='comic-studio') return '横竖照片自动分格。在「照片」里填写配文，就能生成对白。';
+  if (album.theme==='field-atlas') {
+    const stops = new Set(album.photos.map(photo => photo.place.trim()).filter(Boolean)).size;
+    return (stops?'已识别 '+stops+' 个地点。':'')+'在「照片」里填写地点，同一地点会收进同一章。';
+  }
+  return '';
+}
 
 export function ThemePanel({ album, onTheme }: { album: Album; onTheme: (theme: ThemeId) => void }) {
   const [category,setCategory] = useState('全部');
-  const [,loaded] = useState(false);
-  useEffect(() => { void preloadDemoArt().then(() => loaded(true)); }, []);
-  const options = themes.filter(theme => category === '全部' || theme.category === category);
+  const [sample,setSample] = useState<Edition>();
+  const travel=category==='旅行纪实';
+  const options = travel ? journeys : category==='本期精选' ? featuredThemes :
+    creationThemes.filter(theme => category==='全部' || theme.category===category);
+  const current = themeMap[album.theme], hint = layoutHint(album);
   return <div className="theme-panel">
     <div className="section-label"><h2>画册风格</h2><span>{options.length} 套</span></div>
     <div className="category-filters" aria-label="风格分类">
       {categories.map(item => <button type="button" key={item} aria-pressed={item===category} onClick={() => setCategory(item)}>{item}</button>)}
     </div>
+    {category==='全部'&&<button type="button" className="trip-collection" data-trip-collection onClick={()=>setCategory('旅行纪实')}>
+      <span className="trip-thumbnail" aria-hidden="true">
+        {travelBooks.slice(0,2).map(book=><img key={book.id} alt="" src={swatch(book,book.cover)}/>)}
+      </span>
+      <span><strong>旅行纪实</strong><small>一趟旅行，四种讲法</small></span>
+      <span>4 套 <ChevronRight size={15}/></span>
+    </button>}
+    {travel&&<div className="trip-shelf-heading">
+      <strong>一趟旅行，四种讲法</strong>
+      <p>想跟着路走，选票根或采集册。想在旅途中换场景，试试电台和观测簿。</p>
+    </div>}
+    {!creationThemes.includes(current) && <p className="theme-legacy">当前使用经典版「{current.title}」，可继续编辑和导出。想保留原版，建议先复制作品再换风格。</p>}
+    {hint && <p className="theme-hint" role="status">{hint}</p>}
+    <p className="shelf-note">点封面看成品。只有「套用风格」会改变当前画册的风格。</p>
     <div className="theme-grid">
-      {options.map(theme => <button type="button" key={theme.id} data-theme={theme.id} className={'theme-card' + (theme.id===album.theme ? ' active' : '')}
-        aria-pressed={theme.id===album.theme} onClick={() => onTheme(theme.id)}>
-        <div className={'theme-art art-' + theme.id} aria-hidden="true">
-          <div className="mini-layout">
-            {examples[theme.id].map((index,i) => <span key={index} className={'mini-picture p'+i}>{demoThumb(index) && <img src={demoThumb(index)} alt=""/>}</span>)}
-            <i></i><b>{theme.id === 'oriental-romance' ? '囍' : theme.id === 'vintage-gazette' ? '拾光特刊' : theme.english}</b><em></em>
-          </div>
-        </div>
-        <div className="theme-caption"><strong>{theme.title}</strong><small>{theme.full}</small>
-          {theme.id===album.theme && <span className="theme-tick"><Check size={12} strokeWidth={2.2}/></span>}</div>
-      </button>)}
+      {options.map(theme => {
+        const book=editionFor(theme.id),active=theme.id===album.theme;
+        const indices=book?[book.cover,...book.photos.map((_,i)=>i).filter(i=>i!==book.cover)].slice(0,miniCount[theme.id]||1):[];
+        return <div key={theme.id} className={'sample-tile'+(active?' selected':'')}>
+          {book&&<button type="button" className="sample-cover" data-open-sample={theme.id} aria-label={'看成品：'+theme.title+'《'+book.title+'》'} onClick={()=>setSample(book)}>
+            <div className={'theme-art art-'+theme.id} aria-hidden="true">
+              <div className="mini-layout">{indices.map((n,i)=><span key={n} className={'mini-picture p'+i}><img src={swatch(book,n)} alt=""/></span>)}
+                <i></i><b>{theme.id==='oriental-romance'?'囍':theme.id==='vintage-gazette'?'拾光特刊':theme.english}</b><em></em>
+              </div>
+            </div>
+            {featuredThemes.includes(theme)&&<span className="theme-pick">精选</span>}
+            <div className="sample-caption"><strong>{theme.title}</strong><small>{book.title}</small></div>
+            {travel&&<span className="trip-choice">{approaches[theme.id]}</span>}
+            <span className="sample-peek"><Eye size={12}/>看成品</span>
+          </button>}
+          <button type="button" className={'theme-card'+(active?' active':'')} data-theme={theme.id} aria-pressed={active}
+            aria-label={(active?'当前风格：':'套用风格：')+theme.title} title={theme.full}
+            onClick={()=>{if(!active)onTheme(theme.id)}}>
+            {active?<><Check size={13}/>当前风格</>:'套用风格'}
+          </button>
+        </div>;
+      })}
     </div>
-    <p className="panel-note"><Sparkles size={12}/> 切换风格会保留照片和故事内容</p>
+    {sample && <SampleRoom initial={sample} books={travel ? travelBooks : books} close={()=>setSample(undefined)}/>}
   </div>;
 }

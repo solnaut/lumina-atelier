@@ -1,0 +1,68 @@
+{
+  "id": "photo-duet",
+  "title": "等山换一束光",
+  "subtitle": "优胜美地 · 两处取景，四次快门",
+  "intro": "先把两座崖壁对齐，再去看中间那道缺口。四位摄影师在不同的日子里，留下了两组遥相呼应的照片。",
+  "ending": "把手指停在半圆顶的轮廓上，来回翻一次。山没动，云已经从头顶跑到了脚下。",
+  "signature": "山谷重逢记",
+  "location": "优胜美地国家公园",
+  "cover": 1,
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "光还在山尖",
+      "caption": "左边的峭壁已经暗了。顺着树梢往里找，远处还有一小块岩石是粉色的。",
+      "place": "隧道观景台",
+      "author": "Levi Bare",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Tunnel_View,_YOSEMITE_NATIONAL_PARK,_United_States_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Tunnel_View%2C_YOSEMITE_NATIONAL_PARK%2C_United_States_%28Unsplash%29.jpg",
+      "authorUrl": "https://unsplash.com/@levibare1",
+      "date": "2016-08-22",
+      "workTitle": "Tunnel View, YOSEMITE NATIONAL PARK, United States (Unsplash).jpg"
+    },
+    {
+      "file": "02.webp",
+      "title": "光爬上了崖壁",
+      "caption": "还是那道缺口。这回，橙色从谷底一路漫到左边，连石头上的竖纹都亮了。",
+      "place": "隧道观景台",
+      "author": "Matthias Mullie",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Yosemite_Valley_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/63/Yosemite_Valley_%28Unsplash%29.jpg",
+      "authorUrl": "https://unsplash.com/@matthiasmullie",
+      "date": "2017-02-15",
+      "workTitle": "Yosemite Valley (Unsplash).jpg"
+    },
+    {
+      "file": "03.webp",
+      "title": "云在头顶",
+      "caption": "半圆顶把天边的粉紫色截成两段。山脚下的沟壑，一直能看到很深的地方。",
+      "place": "冰川点",
+      "author": "Vashishtha Jogi",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glacier_Point,_Yosemite_Valley,_United_States_(Unsplash_uCsJqqtkDps).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Glacier_Point%2C_Yosemite_Valley%2C_United_States_%28Unsplash_uCsJqqtkDps%29.jpg",
+      "authorUrl": "https://unsplash.com/@jogi",
+      "date": "2016-06-10",
+      "workTitle": "Glacier Point, Yosemite Valley, United States (Unsplash uCsJqqtkDps).jpg"
+    },
+    {
+      "file": "04.webp",
+      "title": "云在脚下",
+      "caption": "底下那条深谷被云填平了。右边多出一个人影，站在这一片蓝的边上。",
+      "place": "冰川点",
+      "author": "John Gibbons",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Glacier_Point,_Yosemite_Valley,_United_States_(Unsplash_N2u-VbYMnmU).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Glacier_Point%2C_Yosemite_Valley%2C_United_States_%28Unsplash_N2u-VbYMnmU%29.jpg",
+      "authorUrl": "https://unsplash.com/@johngibbons",
+      "date": "2017-06-04",
+      "workTitle": "Glacier Point, Yosemite Valley, United States (Unsplash N2u-VbYMnmU).jpg"
+    }
+  ]
+}

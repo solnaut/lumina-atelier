@@ -9,6 +9,7 @@ import { build } from 'esbuild';
 import { parse } from 'parse5';
 import { painter, root } from './build-art.mjs';
 import { checkBrowser } from './verify-browser.mjs';
+import { checkCuratedModel } from './verify-curated.mjs';
 
 async function loadVerificationSource(contents) {
   const bundle = await build({
@@ -65,7 +66,7 @@ function inspect(html, { interactive = true } = {}) {
   return data;
 }
 
-assert.equal(themes.length,16);
+await checkCuratedModel({themes,projectJSON,importProject,compileAlbum});
 const wedding = createDemo('vows',painter), coast = createDemo('coast',painter);
 const graduation = createDemo('grad',painter);
 assert.equal(graduation.theme,'graduation-diploma');
@@ -85,8 +86,14 @@ for (const photo of pictures) {
 }
 const allFiles = new Map();
 const blankFiles = new Map();
-const expectedEffects = ['petals','petals','none','bokeh','none','stardust','none','none','petals','none',
-  'confetti','stardust','bokeh','stardust','stardust','aurora'];
+const expectedEffects = {
+  'wedding-cinema':'petals','oriental-romance':'petals','polaroid-desk':'none','editorial-gallery':'bokeh',
+  'travel-passport':'none','orbit-3d':'stardust','film-darkroom':'none','pocket-memory-os':'none',
+  'kyoto-minimal':'petals','vintage-gazette':'none','graduation-diploma':'confetti','honor-certificate':'stardust',
+  'vinyl-record':'bokeh','magic-book':'stardust','holo-collector':'stardust','time-capsule':'aurora',
+  'photo-duet':'none','comic-studio':'none','field-atlas':'none','night-radio':'none','mist-notebook':'none',
+};
+assert.deepEqual(themes.map(theme=>theme.id).sort(),Object.keys(expectedEffects).sort());
 const work = await mkdtemp(path.join(tmpdir(),'lumina-verify-'));
 const paths = [];
 async function fixture(filename, html) {
@@ -115,7 +122,7 @@ try {
   assert.deepEqual(modernRestored.story,modern.story);
   assert.equal(inspect(await compileAlbum(modern)).slideshow,false);
   assert.equal(inspect(printDocument(wedding),{interactive:false}), undefined);
-  for (const [index,theme] of themes.entries()) {
+  for (const theme of themes) {
     const fixtureAlbum = {
       ...wedding, theme:theme.id, photos:pictures, coverId:wedding.coverId,
       story:{ ...wedding.story, title:'安全字符测试 ' + attack, subtitle:attack, intro:attack, ending:attack,
@@ -136,7 +143,7 @@ try {
     const data = inspect(page);
     assert.equal(data.photos.length,8);
     assert.equal(data.music,'piano');
-    assert.equal(data.fx,expectedEffects[index]);
+    assert.equal(data.fx,expectedEffects[theme.id]);
     assert.equal(data.slideshow,true);
     assert.ok(page.includes('暮春之约'));
     assert.ok(page.includes('翻') || page.includes('LUMINA'));

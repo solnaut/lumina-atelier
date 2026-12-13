@@ -1,0 +1,64 @@
+{
+  "id": "comic-studio",
+  "title": "谁偷了我的午饭？",
+  "subtitle": "橡树街四格漫画 · 第 1 话",
+  "intro": "正午十二点，红松鼠刨开树下的小坑。午饭不见了。",
+  "ending": "红松鼠：「可我一共就埋了一颗！」",
+  "signature": "橡树街小报",
+  "cover": 0,
+  "location": "橡树街",
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "报案",
+      "caption": "「谁看见我埋的那颗榛子了？」",
+      "place": "橡树下",
+      "author": "remi skatulski",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Squirrel_Standing_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@remiskatulski",
+      "originalUrl": "https://images.unsplash.com/photo-1465589826572-487e608423d8?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Squirrel Standing (Unsplash).jpg"
+    },
+    {
+      "file": "02.webp",
+      "title": "探头",
+      "caption": "「嘘，听！那边有动静。」",
+      "place": "铁管里",
+      "author": "Gene Bakner",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chipmunk_peeking_out_of_a_pipe_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@huntinghunter",
+      "originalUrl": "https://images.unsplash.com/photo-1425006844706-508d4cf28dc9?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Chipmunk peeking out of a pipe (Unsplash).jpg"
+    },
+    {
+      "file": "03.webp",
+      "title": "沙沙沙",
+      "caption": "「看我干吗？我在梳羽毛！」",
+      "place": "矮墙上",
+      "author": "Boris Smokrovic",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Preening_bird_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@borisworkshop",
+      "originalUrl": "https://images.unsplash.com/photo-1485488001527-2e2259690bcc?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Preening bird (Unsplash).jpg"
+    },
+    {
+      "file": "04.webp",
+      "title": "咔嚓！",
+      "caption": "「我、我就尝了一颗……」",
+      "place": "灌木丛后",
+      "author": "Martin Arusalu",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gathering_for_long_winter_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@martinarusalu",
+      "originalUrl": "https://images.unsplash.com/photo-1480453322787-451ea09db8c3?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Gathering for long winter (Unsplash).jpg"
+    }
+  ]
+}

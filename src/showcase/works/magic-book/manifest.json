@@ -1,0 +1,60 @@
+{
+  "id": "magic-book",
+  "title": "口袋里的海",
+  "subtitle": "一本会涨潮的博物图鉴",
+  "intro": "睡前，我在旧书的夹层里摸到一枚小小的螺旋。只轻轻一拧，枕头就变成了船。",
+  "ending": "早晨，枕头好好地躺在床上。我翻开睡衣口袋，抖出两粒细细的沙。",
+  "signature": "图版选自海克尔《自然界的艺术形态》",
+  "location": "枕头号 · 夜航",
+  "cover": 0,
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "菊石的暗门",
+      "caption": "一圈，又一圈。我顺着菊石壳上的旋梯往下走，尽头传来拍岸的声音。",
+      "place": "图版 44 · 菊石",
+      "workTitle": "Kunstformen der Natur (1904), plate 44: Ammonitida",
+      "author": "Ernst Haeckel（恩斯特·海克尔）",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haeckel_Ammonitida.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/da/Haeckel_Ammonitida.jpg"
+    },
+    {
+      "file": "02.webp",
+      "title": "一颗星指五条路",
+      "caption": "我向红海星问路。它一下指了五个方向，我挑了朝着月亮的那一个。",
+      "place": "图版 40 · 海星",
+      "workTitle": "Kunstformen der Natur (1904), plate 40: Asteridea",
+      "author": "Ernst Haeckel（恩斯特·海克尔）",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haeckel_Asteridea.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Haeckel_Asteridea.jpg"
+    },
+    {
+      "file": "03.webp",
+      "title": "借一把水母伞",
+      "caption": "一把透明的伞从头顶飘过。它一开一合，托着我的小船慢慢往上升。",
+      "place": "图版 18 · 水母",
+      "workTitle": "Kunstformen der Natur (1904), plate 18: Discomedusae",
+      "author": "Ernst Haeckel（恩斯特·海克尔）",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haeckel_Discomedusae_18.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Haeckel_Discomedusae_18.jpg"
+    },
+    {
+      "file": "04.webp",
+      "title": "水面下的烟花",
+      "caption": "蓝丝线在水里一根根舒展开。我等了好久，这场烟花一点声音也没有。",
+      "place": "图版 17 · 管水母",
+      "workTitle": "Kunstformen der Natur (1904), plate 17: Siphonophorae",
+      "author": "Ernst Haeckel（恩斯特·海克尔）",
+      "license": "Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Haeckel_Siphonophorae.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Haeckel_Siphonophorae.jpg"
+    }
+  ]
+}

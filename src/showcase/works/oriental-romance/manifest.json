@@ -1,0 +1,68 @@
+{
+  "id": "oriental-romance",
+  "title": "喜轿过门",
+  "subtitle": "一袭嫁衣，一路锣鼓，一对喜字",
+  "intro": "从旧时的嫁衣，到轿帘掀起的一瞬。借几处不同年代的婚俗影像，听一回迎亲的热闹。",
+  "ending": "锣鼓歇了，灯还亮着。愿这门里的两个人，往后有说不完的家常。",
+  "signature": "谨以此册，贺两姓之好",
+  "cover": 2,
+  "location": "中式婚仪拾影",
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "上妆",
+      "caption": "先把衣襟理平，再戴上花冠。最怕绣线勾住了流苏。",
+      "place": "香港历史博物馆",
+      "workTitle": "Traditional bride's wedding costume - Hong Kong Museum of History - DSC00946.JPG",
+      "author": "Daderot",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Traditional_bride%27s_wedding_costume_-_Hong_Kong_Museum_of_History_-_DSC00946.JPG",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Daderot",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Traditional_bride%27s_wedding_costume_-_Hong_Kong_Museum_of_History_-_DSC00946.JPG",
+      "changes": "等比缩放并转为 WebP，去除元数据。"
+    },
+    {
+      "file": "02.webp",
+      "title": "迎亲",
+      "caption": "隔着两条街，先听见鼓点。孩子们踮起脚来，争着往巷口看。",
+      "place": "首都博物馆 · 迎亲陈列",
+      "workTitle": "Chinese Wedding Procession 1.jpg",
+      "author": "Gary Todd",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chinese_Wedding_Procession_1.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://www.flickr.com/photos/101561334@N08/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/77/Chinese_Wedding_Procession_1.jpg",
+      "changes": "等比缩放并转为 WebP，去除元数据。"
+    },
+    {
+      "file": "03.webp",
+      "title": "落轿",
+      "caption": "帘子挑起半边。盖头底下，两只手还端端正正地放在膝上。",
+      "place": "花轿前",
+      "workTitle": "Traditional Chinese wedding ceremony",
+      "author": "kanegen",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Traditional_Chinese_wedding_ceremony.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "authorUrl": "https://www.flickr.com/photos/12527903@N00/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Traditional_Chinese_wedding_ceremony.jpg",
+      "changes": "采用 JesseW900 在维基共享资源修整的版本。等比缩放并转为 WebP，去除元数据。"
+    },
+    {
+      "file": "04.webp",
+      "title": "成双",
+      "caption": "门边一个大大的囍字。隔着红柱子，绣帐上也藏着喜气。",
+      "place": "故宫 · 坤宁宫",
+      "workTitle": "故宮/Forbidden City/故宫",
+      "author": "kanegen",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Forbidden_City_art_collection_pic_6.jpg",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "authorUrl": "https://www.flickr.com/photos/12527903@N00/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Forbidden_City_art_collection_pic_6.jpg",
+      "changes": "等比缩放并转为 WebP，去除元数据。"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "field-atlas",
+  "title": "黄石的两种白",
+  "subtitle": "大棱镜温泉 · 拉马尔山谷",
+  "intro": "摊开黄石地图，从温泉往东北找到山谷。两处各留一远一近，看看白色是往上走，还是往下落。",
+  "ending": "把两页挨在一起，左边的白雾正升起，右边的雪已经落在了背上。",
+  "signature": "黄石野外笔记",
+  "location": "黄石国家公园",
+  "from": "大棱镜温泉",
+  "to": "拉马尔山谷",
+  "cover": 0,
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "一圈橙边",
+      "caption": "从高处看，泉眼有一圈不规整的橙边。沿着那些细细的岔线，能一直看到水往哪里流。",
+      "place": "大棱镜温泉",
+      "author": "Jacob W. Frank / NPS",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Prismatic_Spring_and_boardwalk.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/89/Grand_Prismatic_Spring_and_boardwalk.jpg",
+      "authorUrl": "https://www.flickr.com/photos/yellowstonenps/55461797223/",
+      "date": "2026-08-07",
+      "workTitle": "Grand Prismatic Spring and boardwalk.jpg"
+    },
+    {
+      "file": "02.webp",
+      "title": "热气升起来",
+      "caption": "换到栈道的高度，蓝色只剩窄窄一条。热气从水面冒出来，把对岸的树擦去半截。",
+      "place": "大棱镜温泉",
+      "author": "Curtis Akin / NPS",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Grand_Prismatic_Spring_(18650461993).jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Grand_Prismatic_Spring_%2818650461993%29.jpg",
+      "authorUrl": "https://www.nps.gov/yell/",
+      "date": "2013-08-09",
+      "workTitle": "Grand Prismatic Spring (18650461993).jpg"
+    },
+    {
+      "file": "03.webp",
+      "title": "云压得很低",
+      "caption": "沿山坡看下去，草地上有几粒深褐色的小点。放大一看，是低着头的野牛。",
+      "place": "拉马尔山谷",
+      "author": "Neal Herbert / NPS",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bison_%26_storm,_Lamar_Valley_(32984063043).jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Bison_%26_storm%2C_Lamar_Valley_%2832984063043%29.jpg",
+      "authorUrl": "https://www.nps.gov/yell/",
+      "date": "2016-05-22",
+      "workTitle": "Bison & storm, Lamar Valley (32984063043).jpg"
+    },
+    {
+      "file": "04.webp",
+      "title": "雪落在角尖旁",
+      "caption": "一只叉角羚转过头。雪还在下，背上已经积了薄薄一层白。",
+      "place": "拉马尔山谷",
+      "author": "Neal Herbert / NPS",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:North_American_pronghorn_buck,_Lamar_Valley_(4b349b55-8e76-4a1b-b502-54cc1d9bb8e9).jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/North_American_pronghorn_buck%2C_Lamar_Valley_%284b349b55-8e76-4a1b-b502-54cc1d9bb8e9%29.jpg",
+      "authorUrl": "https://www.nps.gov/yell/",
+      "date": "2014-05-10",
+      "workTitle": "North American pronghorn buck, Lamar Valley (4b349b55-8e76-4a1b-b502-54cc1d9bb8e9).jpg"
+    }
+  ]
+}

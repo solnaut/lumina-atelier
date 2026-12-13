@@ -1,0 +1,64 @@
+{
+  "id": "vinyl-record",
+  "title": "请把这次笑场留下",
+  "subtitle": "双人录音室 · A 面第 1 轨",
+  "intro": "录到第七遍，你又把我的名字唱进了副歌。",
+  "ending": "后来每次听到这里，我都会早你半拍笑出来。",
+  "signature": "写在唱片内袋上",
+  "cover": 3,
+  "location": "七号录音室",
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "起拍",
+      "caption": "你拨了两下弦，朝我点点头。",
+      "place": "琴房",
+      "author": "Gabriel Gurrola",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Acoustic_guitar_player_in_pale_light_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@gabrielgurrola",
+      "originalUrl": "https://images.unsplash.com/photo-1471478331149-c72f17e33c73?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Acoustic guitar player in pale light (Unsplash).jpg"
+    },
+    {
+      "file": "02.webp",
+      "title": "破功",
+      "caption": "唱到我的名字，耳机里先传来一声笑。",
+      "place": "人声间",
+      "author": "WillSpirit SBLN",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Headphone_Microphone_Madrid_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@willspirit",
+      "originalUrl": "https://images.unsplash.com/photo-1467196271131-42c8c8499d72?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Headphone Microphone Madrid (Unsplash).jpg"
+    },
+    {
+      "file": "03.webp",
+      "title": "回放",
+      "caption": "录音师问要不要剪。我俩隔着玻璃一起摇头。",
+      "place": "控制室",
+      "author": "John Hult",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mixing_session_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@iamjohnhult",
+      "originalUrl": "https://images.unsplash.com/photo-1463421585849-6b0acf2c9257?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Mixing session (Unsplash).jpg"
+    },
+    {
+      "file": "04.webp",
+      "title": "落针",
+      "caption": "唱针落下。那声笑，正好落在两句歌词中间。",
+      "place": "客厅",
+      "author": "Lee Campbell",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Minimal_vinyl_player_(Unsplash).jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "authorUrl": "https://unsplash.com/@leecampbell",
+      "originalUrl": "https://images.unsplash.com/photo-1492560704044-e15259ca1c61?w=1600&h=1600&fit=max&q=90&fm=jpg",
+      "workTitle": "Minimal vinyl player (Unsplash).jpg"
+    }
+  ]
+}

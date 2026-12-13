@@ -25,6 +25,9 @@ export function useLibrary(notify: (message: string) => void) {
     queue.current = run;
     return run;
   }
+  function markSavedIfIdle() {
+    if (pending.current.size === 0 && writes.current === 0) setSaved('已保存至本机');
+  }
   function flush() {
     clearTimeout(timer.current);
     const batch = [...pending.current.values()];
@@ -34,17 +37,20 @@ export function useLibrary(notify: (message: string) => void) {
     void enqueue(async () => {
       let failed = false;
       for (const album of batch) {
+        // A retry may already be queued behind a successful deletion.
+        if (!live.current.some(item => item.id === album.id)) continue;
         try { await saveAlbum(album); }
         catch {
-          if (live.current.some(item => item.id === album.id) && !pending.current.has(album.id)) pending.current.set(album.id, album);
+          // Each commit creates a new snapshot, even if two edits share a timestamp.
+          if (!live.current.includes(album)) continue;
+          pending.current.set(album.id, album);
           failed = true;
         }
       }
       if (failed) throw new Error('本地保存失败。可先下载工程包备份。');
-    }).then(() => {
-      if (pending.current.size === 0 && writes.current === 1) setSaved('已保存至本机');
-    }).catch((error: Error) => { setSaved('本地保存失败'); notify(error.message); })
-      .finally(() => { writes.current--; });
+    }).finally(() => { writes.current--; })
+      .then(markSavedIfIdle)
+      .catch((error: Error) => { setSaved('本地保存失败'); notify(error.message); });
   }
   function commit(id: string, edit: (album: Album) => Album) {
     const current = live.current.find(item => item.id === id);
@@ -62,12 +68,14 @@ export function useLibrary(notify: (message: string) => void) {
     await enqueue(() => saveAlbum(album));
     show([album, ...live.current]);
     select(album.id);
-    setSaved('已保存至本机');
+    markSavedIfIdle();
   }
   async function remove(album: Album) {
     if (live.current.length === 1) await add(blankAlbum());
     flush();
     await enqueue(() => deleteAlbum(album.id));
+    pending.current.delete(album.id);
+    markSavedIfIdle();
     const next = live.current.filter(item => item.id !== album.id);
     show(next);
     if (active === album.id) select(next[0].id);

@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ArrowDown, ArrowUp, AudioLines, ChevronDown, CircleGauge, ClockArrowDown, GripVertical, ImagePlus, MapPin, Music2, Paintbrush, Star, Trash2, Upload, X } from 'lucide-react';
 import { coverOf, dateLabel, effects, filters, fontNames, scenes } from '../model';
 import type { Album, Atmosphere, Camera, Photo, Story } from '../model';
+import { MomentCard } from './MomentCard';
 import { preparePhoto, readAudio } from '../utils/images';
 
 type Edit = (fn: (album: Album) => Album) => void;
@@ -86,7 +87,7 @@ export function PhotoPanel({ album, edit, notify }: { album: Album; edit: Edit; 
           <span className="grip" draggable onDragStart={event => { dragged.current=photo.id; event.dataTransfer.effectAllowed='move'; event.dataTransfer.setData('text/plain',photo.id); }}
             onDragEnd={() => { dragged.current=''; setOver(''); }} title="拖动调整顺序"><GripVertical size={15}/></span>
           <button type="button" className="photo-detail-trigger" onClick={() => setOpen(open===photo.id?'':photo.id)} aria-expanded={open===photo.id}>
-            <img src={photo.thumb} alt=""/><span><strong>{photo.title || '未命名照片'}</strong><small>{dateLabel(photo.date) || '未标注日期'} {photo.place && ' · '+photo.place}</small></span><ChevronDown size={14}/>
+            <img src={photo.thumb} alt=""/><span><strong>{photo.title || '未命名照片'}</strong><small>{photo.clip && '▶ 动态瞬间 · '}{dateLabel(photo.date) || '未标注日期'} {photo.place && ' · '+photo.place}</small></span><ChevronDown size={14}/>
           </button>
           <button className={'icon-button star'+(coverOf(album)?.id===photo.id?' selected':'')} type="button"
             onClick={() => edit(item => ({...item,coverId:photo.id}))} aria-label={coverOf(album)?.id===photo.id?'当前封面':'设为封面'} title="设为封面"><Star size={16}/></button>
@@ -103,6 +104,7 @@ export function PhotoPanel({ album, edit, notify }: { album: Album; edit: Edit; 
             {(Object.entries({model:'机型',focal:'焦段',aperture:'光圈',shutter:'快门',iso:'ISO',note:'备注'}) as [keyof Camera,string][]).map(([key,name]) =>
               <Field title={name} key={key} wide={key==='model'||key==='note'}>{line(photo.camera[key],value => change(photo.id,{camera:{...photo.camera,[key]:value}}))}</Field>)}
           </div></details>
+          <MomentCard photo={photo} photos={photos} change={clip=>change(photo.id,{clip})}/>
           <div className="photo-actions"><button className="subtle" type="button" onClick={() => move(photo.id,index-1)} disabled={index===0} aria-label="上移"><ArrowUp size={15}/></button>
             <button className="subtle" type="button" onClick={() => move(photo.id,index+1)} disabled={index===photos.length-1} aria-label="下移"><ArrowDown size={15}/></button>
             <button className="subtle danger" type="button" onClick={() => remove(photo.id)}><Trash2 size={14}/> 删除照片</button></div>

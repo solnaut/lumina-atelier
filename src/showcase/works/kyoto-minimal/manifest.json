@@ -1,0 +1,67 @@
+{
+  "id": "kyoto-minimal",
+  "title": "水边，枫叶慢慢红",
+  "subtitle": "京都庭院 · 四则小记",
+  "intro": "四月在池边捡到一片青枫。把它夹进本子，留了几页给秋天。",
+  "ending": "合上本子，四月那片叶子正好叠在秋天的池塘上。",
+  "signature": "京都 · 池边小记",
+  "location": "京都",
+  "cover": 0,
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "青枫",
+      "caption": "雨落在池里。最细的一枝，探到水面上方。",
+      "place": "东寺",
+      "author": "Daderot",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Maple_leaves_in_rain_-_Toji_-_Kyoto,_Japan_-_DSC07079.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Maple_leaves_in_rain_-_Toji_-_Kyoto%2C_Japan_-_DSC07079.jpg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Daderot",
+      "date": "2018-04-06",
+      "workTitle": "Maple leaves in rain - Toji - Kyoto, Japan - DSC07079.jpg"
+    },
+    {
+      "file": "02.webp",
+      "title": "盛水",
+      "caption": "竹管斜斜地伸过来。石头凹下去的地方，盛着一小汪天。",
+      "place": "东寺观智院",
+      "author": "Daderot",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garden_-_Kanchi-in_-_Toji_-_Kyoto,_Japan_-_DSC07129.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/73/Garden_-_Kanchi-in_-_Toji_-_Kyoto%2C_Japan_-_DSC07129.jpg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Daderot",
+      "date": "2018-04-06",
+      "workTitle": "Garden - Kanchi-in - Toji - Kyoto, Japan - DSC07129.jpg"
+    },
+    {
+      "file": "03.webp",
+      "title": "初红",
+      "caption": "小瀑布还是白的。右手边那棵树，已经换了颜色。",
+      "place": "妙心寺",
+      "author": "Betsylavolette",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Garden_of_a_temple_at_Myoshinji,_Kyoto,_Japan.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/af/Garden_of_a_temple_at_Myoshinji%2C_Kyoto%2C_Japan.jpg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/User:Betsylavolette",
+      "date": "2020-10-19",
+      "workTitle": "Garden of a temple at Myoshinji, Kyoto, Japan.jpg"
+    },
+    {
+      "file": "04.webp",
+      "title": "倒影",
+      "caption": "风停了一会儿。隔岸的红叶，在水里又长了一遍。",
+      "place": "永观堂",
+      "author": "lumoplank",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Eikando,_Kyoto_-_Eikando7376.jpg",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/Eikando%2C_Kyoto_-_Eikando7376.jpg",
+      "authorUrl": "https://www.flickr.com/people/199350666@N08",
+      "workTitle": "Eikando, Kyoto - Eikando7376.jpg"
+    }
+  ]
+}

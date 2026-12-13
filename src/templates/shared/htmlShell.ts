@@ -1,5 +1,8 @@
 import { effects, filters, hexColor, passwordOK, safeAudio, safeImage } from '../../model';
 import type { Album, Effect, ThemeId } from '../../model';
+import type { ClipGrants } from '../../utils/moments';
+import { checkedClip, clipBytes, grantsMatch } from '../../utils/moments';
+import momentRuntime from './moments.js?raw';
 import { themeMap } from '..';
 import { brand, e, icon, makeView, safeJSON } from './parts';
 import { baseCss, fonts } from './baseCss';
@@ -10,18 +13,25 @@ import fxRuntime from './fx.js?raw';
 import ceremonies from './ceremonies.js?raw';
 import runtime from './runtime.js?raw';
 
-export type HTMLOptions = { includeAudio?: boolean; includeLock?: boolean };
+export type HTMLOptions = { includeAudio?: boolean; includeLock?: boolean; clipGrants?: ClipGrants };
 
+const momentStyle = `
+.moments-launch{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(15px,env(safe-area-inset-bottom));z-index:21;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;background:#211d1bee;color:#fff1df;border:1px solid #fff5;border-radius:25px;font-size:13px}
+.viewer .moment-bar{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;padding:.55rem .8rem;font-size:12px;background:#27221f}
+.viewer .moment-bar button{width:auto;height:auto;min-height:36px;padding:5px 10px;border-color:#fff5;border-radius:20px}
+.viewer .moment-bar [data-moment-play]{background:#e6c89e;color:#211d1b}
+.viewer-frame video{display:block;width:100%;height:min(60dvh,650px);object-fit:contain;touch-action:auto}
+`;
 const viewer = `<dialog class="viewer" data-viewer aria-label="照片灯箱"><div class="viewer-header"><span>LUMINA / PHOTO VIEWER</span><span data-view-index aria-live="polite"></span><button type="button" data-view-close aria-label="关闭灯箱">${icon('close')}</button></div>
 <div class="viewer-frame"><img alt="放大照片"><button type="button" class="viewer-prev" data-view-step="-1" aria-label="上一张照片">${icon('left')}</button><button type="button" class="viewer-next" data-view-step="1" aria-label="下一张照片">${icon('right')}</button></div>
 <div class="viewer-copy"><h2 data-view-title></h2><p data-view-detail></p><p data-view-caption></p><dl class="camera" data-view-camera></dl></div></dialog>`;
 const audioButton = `<button type="button" class="audio-toggle" data-audio-toggle aria-label="播放背景音乐" aria-pressed="false">${icon('music')}</button>`;
 const audioStatus = '<output class="audio-status" data-audio-status aria-live="polite" hidden></output>';
-const cinema = `<button type="button" class="cinema-toggle" data-cinema-open aria-label="开启电影放映">${icon('play')}</button>
-<dialog class="cinema-show" data-cinema-show aria-label="电影放映">
+const cinema = `<button type="button" class="cinema-toggle" data-cinema-open aria-label="开启照片轮播" title="照片轮播"><span style="font:600 12px var(--sans);white-space:nowrap">轮播</span></button>
+<dialog class="cinema-show" data-cinema-show aria-label="照片轮播">
   <div class="cinema-screen" data-cinema-screen></div>
   <progress max="1" value="0" data-cinema-progress aria-label="当前照片放映进度"></progress>
-  <button type="button" data-cinema-close aria-label="关闭电影放映">${icon('close')}</button>
+  <button type="button" data-cinema-close aria-label="关闭照片轮播">${icon('close')}</button>
   <div class="cinema-hud"><div class="cinema-caption"><span data-cinema-index></span><h2 data-cinema-title></h2>
     <p data-cinema-detail></p><p data-cinema-caption></p></div>
     <div class="cinema-controls"><button type="button" data-cinema-step="-1" aria-label="放映上一张">${icon('left')}</button>
@@ -58,22 +68,39 @@ export async function compileAlbum(album: Album, options: HTMLOptions = {}) {
   const { atmosphere, story } = album;
   const lock = options.includeLock !== false && story.lock;
   if (lock && !passwordOK(story.password)) throw new Error('开启彩蛋锁后，请填写 4–8 位数字密码。');
-  const audio = options.includeAudio !== false && safeAudio(atmosphere.audio) ? atmosphere.audio : '';
+  // The editable project keeps an unused recording; a shared page must not.
+  const audio = atmosphere.music === 'local' && options.includeAudio !== false && safeAudio(atmosphere.audio)
+    ? atmosphere.audio : '';
   const music = atmosphere.music === 'local' && !audio ? 'off' : atmosphere.music;
   const effect = Object.hasOwn(effects,atmosphere.effect) ? atmosphere.effect : 'auto';
   const fx = effect === 'auto' ? (themeEffects[theme.id] ?? 'none') : effect;
   const slideshow = atmosphere.slideshow !== false;
-  const markup = theme.render(makeView(album)) + viewer + (music === 'off' ? '' : audioButton) + audioStatus
+  const selected = options.clipGrants;
+  if (selected && !grantsMatch(album.photos,selected)) throw new Error('动态瞬间已更换，请重新勾选。');
+  let used = 0, firstMoment = -1, count = 0;
+  const sources = album.photos.map((p,i) => {
+    if (!p.clip || !selected?.has(p.id)) return '';
+    if (story.lock && !lock) throw new Error('分享动态瞬间时，请保留画册的彩蛋锁。');
+    const clip = checkedClip(p.clip,used);
+    used += clipBytes(clip);
+    if (count===0) firstMoment = i;
+    count++;
+    return clip.src;
+  });
+  // Never hand raw video fields to a theme, even when the user elects to share a clip.
+  const stills = album.photos.map(({clip,...photo}) => photo);
+  const moments = count ? `<button type="button" class="moments-launch" data-moments-open data-open-photo="${firstMoment}">${icon('play')}动态瞬间 · ${count}</button>` : '';
+  const markup = theme.render(makeView({ ...album, photos:stills })) + moments + viewer + (music === 'off' ? '' : audioButton) + audioStatus
     + `<canvas class="fx-canvas" data-fx="${e(fx)}" aria-hidden="true"></canvas>`
     + (slideshow && album.photos.length ? cinema : '');
   const payload = {
-    photos: album.photos.map(p => ({ src: safeImage(p.src) ? p.src : '', title: p.title, date: p.date, place: p.place, caption: p.caption, camera: p.camera })),
+    photos: stills.map((p,i) => ({ ...(sources[i] ? {clip:sources[i]} : {}), src: safeImage(p.src) ? p.src : '', title: p.title, date: p.date, place: p.place, caption: p.caption, camera: p.camera })),
     music, audio, fx, slideshow,
   };
   const data = lock ? await encrypt({ ...payload, markup }, story.password) : payload;
   const accent = hexColor(atmosphere.accent) ? atmosphere.accent : theme.accent;
   const photoFilter = atmosphere.filter === 'original' ? 'brightness(1)' : filters[atmosphere.filter][1];
-  const css = baseCss + theme.css + `
+  const css = baseCss + theme.css + (count ? momentStyle : '') + `
 :root{--accent:${accent};--voice:${fonts[atmosphere.font]};--photo-filter:${photoFilter}}
 `;
   const gate = lock ? `<section class="gate" data-gate><form autocomplete="off">${brand}<h1>这是一封留给你的信</h1>
@@ -81,5 +108,6 @@ export async function compileAlbum(album: Album, options: HTMLOptions = {}) {
   const title = e(lock ? '一封留给你的信 · 拾光画册' : (story.title || album.name));
   return `<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; base-uri 'none'; form-action 'none'"><title>${title}</title><style>${css}</style></head>
-<body class="theme-${theme.id}"><div id="album"${atmosphere.grain ? ' class="texture-on"' : ''}>${lock ? '' : markup}</div>${gate}<script id="album-data" type="application/json">${safeJSON(data)}</script><script>${js}</script></body></html>`;
+<body class="theme-${theme.id}"><div id="album"${atmosphere.grain ? ' class="texture-on"' : ''}>${lock ? '' : markup}</div>${gate}<script id="album-data" type="application/json">${safeJSON(data)}</script><script>${count ? momentRuntime : ''}
+${js}</script></body></html>`;
 }

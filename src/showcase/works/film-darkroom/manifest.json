@@ -1,0 +1,64 @@
+{
+  "id": "film-darkroom",
+  "title": "机车库里的一束光",
+  "subtitle": "芝加哥一带 · 1942 年 12 月",
+  "intro": "杰克·德拉诺把镜头从铁轨转向了人。这四张彩色照片，按光落下的地方重新排了一次。",
+  "ending": "最后留下的那一点亮，是一副圆眼镜的反光。再翻回第一张，才发现蒸汽也有同样的银白。",
+  "signature": "摄影 · Jack Delano",
+  "location": "芝加哥及近郊",
+  "cover": 1,
+  "photos": [
+    {
+      "file": "01.webp",
+      "title": "蒸汽里的蓝",
+      "caption": "高塔和车头都压成了深色。白汽从两边涌出来，把一小块蓝天衬得格外透。",
+      "place": "铁路加煤站",
+      "author": "Jack Delano / Library of Congress",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:C%26NW_coaling_station_1942.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://www.loc.gov/collections/fsa-owi-color-photographs/about-this-collection/rights-and-access/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/C%26NW_coaling_station_1942.jpg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/Creator:Jack_Delano",
+      "workTitle": "C&NW coaling station 1942.jpg"
+    },
+    {
+      "file": "02.webp",
+      "title": "斜过来的绿光",
+      "caption": "一排高窗把光送进机车库，越往里越淡。到了右下角，一簇火苗忽然亮起来。",
+      "place": "机车库",
+      "author": "Jack Delano / Library of Congress",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Locomotives-Roundhouse.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://www.loc.gov/collections/fsa-owi-color-photographs/about-this-collection/rights-and-access/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/Locomotives-Roundhouse.jpg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/Creator:Jack_Delano",
+      "workTitle": "Locomotives-Roundhouse.jpg"
+    },
+    {
+      "file": "03.webp",
+      "title": "摘下面罩",
+      "caption": "焊工把面罩抱在身侧。左边的铁件几乎沉进黑里，脸和手却清清楚楚。",
+      "place": "第四十街机车车间",
+      "author": "Jack Delano / Library of Congress",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jack_Delano_-_Welder_at_the_C_%26_NW_RR_locomotive_shops,_40th_Street_shops,_Chicago,_Ill..jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://www.loc.gov/collections/fsa-owi-color-photographs/about-this-collection/rights-and-access/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Jack_Delano_-_Welder_at_the_C_%26_NW_RR_locomotive_shops%2C_40th_Street_shops%2C_Chicago%2C_Ill..jpg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/Creator:Jack_Delano",
+      "workTitle": "Jack Delano - Welder at the C & NW RR locomotive shops, 40th Street shops, Chicago, Ill..jpg"
+    },
+    {
+      "file": "04.webp",
+      "title": "一副圆眼镜",
+      "caption": "锅炉工洛根的帽檐遮住了额头。镜片上那一点反光，让人多停了几秒。",
+      "place": "普罗维索车场",
+      "author": "Jack Delano / Library of Congress",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jack_Delano_-_L._Logan,_of_West_Chicago,_boilermaker_at_the_roundhouse_at_the_Proviso_yard.jpg",
+      "license": "Public domain",
+      "licenseUrl": "https://www.loc.gov/collections/fsa-owi-color-photographs/about-this-collection/rights-and-access/",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Jack_Delano_-_L._Logan%2C_of_West_Chicago%2C_boilermaker_at_the_roundhouse_at_the_Proviso_yard.jpg",
+      "authorUrl": "https://commons.wikimedia.org/wiki/Creator:Jack_Delano",
+      "workTitle": "Jack Delano - L. Logan, of West Chicago, boilermaker at the roundhouse at the Proviso yard.jpg"
+    }
+  ]
+}

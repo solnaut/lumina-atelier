@@ -1,4 +1,5 @@
 import { blankAlbum, defaults, effects, emptyCamera, emptyStory, filters, fontNames, hexColor, newId, passwordOK, safeAudio, safeImage, scenes, themeIds, dateValue } from '../model';
+import { clipBytes, restoreClip } from './moments';
 import type { Album, Photo } from '../model';
 
 const record = (value: unknown): Record<string, unknown> =>
@@ -54,6 +55,18 @@ export async function importProject(file: File): Promise<Album> {
       caption: string(photo.caption), secret: string(photo.secret), camera: strings(emptyCamera, photo.camera),
     };
   });
+  let used = 0;
+  for (const [index,row] of data.photos.entries()) {
+    const raw = record(row).clip;
+    if (raw === undefined) continue;
+    try {
+      const clip = await restoreClip(raw, used);
+      album.photos[index].clip = clip;
+      used += clipBytes(clip);
+    } catch (reason) {
+      throw new Error('第 ' + (index+1) + ' 张照片的动态瞬间：' + (reason instanceof Error ? reason.message : '视频无法读取。'));
+    }
+  }
   album.coverId ||= album.photos[0]?.id ?? '';
   return album;
 }

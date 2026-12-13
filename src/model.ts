@@ -2,6 +2,7 @@ export const themeIds = [
   'wedding-cinema', 'oriental-romance', 'polaroid-desk', 'editorial-gallery', 'travel-passport',
   'orbit-3d', 'film-darkroom', 'pocket-memory-os', 'kyoto-minimal', 'vintage-gazette',
   'graduation-diploma', 'honor-certificate', 'vinyl-record', 'magic-book', 'holo-collector', 'time-capsule',
+  'photo-duet', 'comic-studio', 'field-atlas', 'night-radio', 'mist-notebook',
 ] as const;
 export type ThemeId = typeof themeIds[number];
 
@@ -24,7 +25,9 @@ export const effects = {
 } as const;
 export type Effect = keyof typeof effects;
 export type Camera = { model: string; focal: string; aperture: string; shutter: string; iso: string; note: string };
+export type MomentClip = { src: string; durationMs: number };
 export type Photo = {
+  clip?: MomentClip;
   id: string; src: string; thumb: string; width: number; height: number; color: string;
   title: string; date: string; place: string; caption: string; secret: string; camera: Camera;
 };

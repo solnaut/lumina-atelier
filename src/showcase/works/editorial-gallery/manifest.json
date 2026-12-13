@@ -1,0 +1,68 @@
+{
+  "id": "editorial-gallery",
+  "title": "莫奈的时钟",
+  "subtitle": "吉维尼的麦垛，1890 至 1891 年",
+  "intro": "展厅里有一座没有指针的钟。看一看麦垛脚下的影子，你能读出季节吗？",
+  "ending": "再回到第一幅。夏天还在远山上的蓝，入冬就走到了脚边。",
+  "signature": "克劳德·莫奈作品｜芝加哥艺术博物馆藏",
+  "cover": 0,
+  "location": "法国 · 吉维尼",
+  "photos": [
+    {
+      "sourceUrl": "https://www.artic.edu/artworks/64818",
+      "workTitle": "Stacks of Wheat (End of Summer)",
+      "originalUrl": "https://www.artic.edu/iiif/2/a38e2828-ec6f-ece1-a30f-70243449197b/full/1686,/0/default.jpg",
+      "creditLine": "Gift of Arthur M. Wood, Sr. in memory of Pauline Palmer Wood",
+      "file": "01.webp",
+      "title": "夏末，影子还很长",
+      "caption": "两座麦垛一近一远。沿着草地上斜斜的光带，目光会一直走到树丛里。",
+      "place": "法国 · 吉维尼",
+      "author": "Claude Monet（克劳德·莫奈）",
+      "institution": "The Art Institute of Chicago（芝加哥艺术博物馆）",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "sourceUrl": "https://www.artic.edu/artworks/14624",
+      "workTitle": "Stacks of Wheat (End of Day, Autumn)",
+      "originalUrl": "https://www.artic.edu/iiif/2/4c364c64-2108-4e19-5fc5-1ab26ba924a7/full/1686,/0/default.jpg",
+      "creditLine": "Mr. and Mrs. Lewis Larned Coburn Memorial Collection",
+      "file": "02.webp",
+      "title": "秋日将尽",
+      "caption": "远处的房子快要看不清了。两座麦垛倒像刚刚烤好的面包，外面还留着一层暖红。",
+      "place": "法国 · 吉维尼",
+      "author": "Claude Monet（克劳德·莫奈）",
+      "institution": "The Art Institute of Chicago（芝加哥艺术博物馆）",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "sourceUrl": "https://www.artic.edu/artworks/16560",
+      "workTitle": "Stack of Wheat (Snow Effect, Overcast Day)",
+      "originalUrl": "https://www.artic.edu/iiif/2/db36f74f-47d9-ad08-cdf9-b4b436e6d18c/full/1686,/0/default.jpg",
+      "creditLine": "Mr. and Mrs. Martin A. Ryerson Collection",
+      "file": "03.webp",
+      "title": "雪后的阴天",
+      "caption": "画面里只剩一座麦垛。顺着脚下的雪往远处看，蓝紫色的林子前，还有一角白屋顶。",
+      "place": "法国 · 吉维尼",
+      "author": "Claude Monet（克劳德·莫奈）",
+      "institution": "The Art Institute of Chicago（芝加哥艺术博物馆）",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    },
+    {
+      "sourceUrl": "https://www.artic.edu/artworks/81545",
+      "workTitle": "Stacks of Wheat (Sunset, Snow Effect)",
+      "originalUrl": "https://www.artic.edu/iiif/2/be0d3e50-a600-6f33-ea8f-16a34d892442/full/1686,/0/default.jpg",
+      "creditLine": "Potter Palmer Collection",
+      "file": "04.webp",
+      "title": "日落，雪地泛蓝",
+      "caption": "小麦垛又露了头。天空还剩一抹橘红，地上却已经全是傍晚的蓝。",
+      "place": "法国 · 吉维尼",
+      "author": "Claude Monet（克劳德·莫奈）",
+      "institution": "The Art Institute of Chicago（芝加哥艺术博物馆）",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}
