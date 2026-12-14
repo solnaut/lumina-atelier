@@ -1,0 +1,181 @@
+/* A single line of steps. Step three keeps the actual interactive album in view. */
+.quickbook{--vellum:#f4dfbf;--muted:#c1b9ae;height:100dvh;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr);overflow:hidden}
+.quickbook .topbar{flex-wrap:nowrap;min-width:0;min-height:62px;gap:15px;border-bottom:0}
+.quickbook .album-picker{min-height:38px;font-size:13px}
+.album-picker b{font-weight:400;color:#bcafa3}
+.create-work{display:flex;gap:5px;align-items:center;padding:0 6px;background:none;color:var(--vellum);border:none;min-height:40px;font-size:13px;white-space:nowrap}
+.quickbook .export-action{min-height:41px;font-size:13px}
+.quickbook .work-area{min-height:0;min-width:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.quickbook .work-area.is-full{grid-template-rows:minmax(0,1fr)}
+.workflow-steps{display:flex;align-items:center;justify-content:center;background:#121315;border-bottom:1px solid var(--line);gap:clamp(7px,3.2vw,52px);position:relative;padding:0 12px 9px;z-index:1}
+.workflow-steps button{position:relative;display:flex;align-items:center;justify-content:center;gap:.55rem;min-width:0;padding:0 12px;min-height:43px;color:#c6bbb0;background:none;border:1px solid transparent;border-radius:8px;font-size:14px}
+.workflow-steps button[aria-current]{color:#f4dfbf;background:#d4b48313;border-color:#d4b4833d}
+.workflow-steps button:not([aria-current]):not(:disabled):hover{background:#fff1}
+.workflow-steps span{width:23px;height:23px;display:grid;place-items:center;border:1px solid #675d50;border-radius:50%;font:12px var(--mono)}
+.workflow-steps [aria-current] span{background:var(--gold);color:#171414;border-color:var(--gold);font-weight:700}
+.workflow-steps button:not(:last-child)::after{content:"";position:absolute;right:0;translate:calc(100% + 7px) 0;width:max(0px,calc(clamp(7px,3.2vw,52px) - 14px));height:1px;background:#d4b4833a}
+.quickbook .workspace{min-width:0;min-height:0}
+.quickbook .workspace.is-new{grid-template-columns:minmax(0,1fr)}
+.quickbook .workspace.is-new .editor{border:0;background:radial-gradient(ellipse at 50% -65%,#47403a 0%,#171719 54%,#121315 100%)}
+.quickbook .editor-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.quickbook .is-new .editor-scroll{padding:clamp(20px,4vh,45px) clamp(18px,4vw,62px) 58px}
+.quickbook .is-new .theme-panel{max-width:1280px;margin-inline:auto}
+.shelf-title{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.shelf-title h2,.upload-heading h2{font:600 21px/1.4 var(--serif);letter-spacing:.04em;color:#fbecd6}
+.shelf-title h2:focus{outline:none}
+.shelf-title>span{color:#ccb994;font-size:12px;white-space:nowrap}
+.quickbook .shelf-note,.quickbook .theme-hint,.quickbook .theme-legacy,.upload-heading p,.upload-hint,.finish-note,.quiet-card p{font-size:13px;line-height:1.65;color:#bcb5aa}
+.quickbook .is-new .shelf-title h2{font-size:clamp(23px,2.3vw,34px)}
+.quickbook .category-filters{gap:6px;margin:14px 0 16px}
+.quickbook .category-filters button{padding:6px 10px;min-height:35px;font-size:12px;border-radius:24px}
+.quickbook .category-filters button[aria-pressed=true]{background:var(--vellum);border-color:var(--vellum);color:#181719}
+.quickbook .sample-tile{border-radius:9px;background:#1d1d20}
+.quickbook .sample-tile .theme-card{min-height:42px;font-size:13px;background:#d4b4830c;color:#efd8b3}
+.quickbook .sample-tile .theme-card:hover,.quickbook .sample-tile .theme-card.active{background:var(--gold);color:#201914}
+.quickbook .sample-caption{padding:10px}
+.quickbook .sample-caption strong{font-size:16px;letter-spacing:.015em}
+.quickbook .sample-caption small{font-size:12px}
+.quickbook .sample-peek{min-height:25px;font-size:11px;border:1px solid #fff2}
+.quickbook .is-new .theme-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,218px),1fr));gap:18px}
+.quickbook .is-new .sample-caption{padding:13px 14px}
+.quickbook .is-new .sample-caption strong{font-size:17px}
+.quickbook .is-new .sample-caption small{font-size:13px}
+.quickbook .is-new .trip-collection{padding:8px 16px;min-height:62px;margin-bottom:18px}
+.quickbook .is-new .trip-collection strong{font-size:17px}
+.quickbook .is-new .trip-collection small{font-size:12px}
+.quickbook .is-new .trip-shelf-heading{margin-block:12px 19px}
+.quickbook .flow-photos.is-new .editor-scroll{display:flex;align-items:center;flex-direction:column;padding-top:clamp(28px,9svh,125px)}
+.upload-heading{margin-bottom:16px}
+.upload-heading small{font:600 14px/1.4 var(--sans);color:var(--gold)}
+.upload-heading h2{margin:8px 0}
+.quickbook .is-new .upload-heading,.upload-hint{text-align:center}
+.quickbook .is-new .upload-heading h2{font-size:clamp(25px,3vw,36px)}
+.quickbook .is-new .photo-panel{width:min(600px,100%)}
+.quickbook .is-new .upload-zone{min-height:clamp(158px,27svh,315px);gap:12px;border:1px dashed #bb9e77;border-radius:18px;background:linear-gradient(139deg,#f2cc8c0d,#e4b06704);margin:14px 0}
+.quickbook .is-new .upload-zone:is(:hover,.over){background:#d4b48318}
+.quickbook .is-new .upload-zone svg{width:36px;height:36px;color:#f8d4a4}
+.quickbook .is-new .upload-zone strong{padding:12px 27px;border-radius:9px;background:var(--gold);color:#241c13;font:600 16px var(--sans)}
+.quickbook .is-new .upload-zone small,.quickbook .photo-tools{font-size:12px}
+.upload-hint{max-width:520px;margin-top:12px}
+.quickbook .photo-detail-trigger strong,.quickbook .field,.quickbook .field>span{font-size:13px}
+.quickbook .photo-detail-trigger small,.quickbook .filter-grid button{font-size:12px}
+.quickbook .photo-actions button,.quickbook .photo-row .icon-button{min-width:40px;min-height:40px}
+.quickbook .photo-row .photo-detail-trigger{min-height:52px}
+.practice-notice{padding:12px 16px;border-bottom:1px solid #645337;background:#322a208c;color:#f6dfbd;display:grid;gap:9px;font-size:12px}
+.quickbook .practice-notice button{min-height:38px;font-size:13px}
+.quickbook .stage-toolbar{min-height:57px}
+.quickbook .preview-frame iframe{min-height:0}
+.quickbook .stage-foot{height:52px;font-size:12px}
+.quickbook .stage-foot .film-shortcut{min-height:40px;font-size:13px;color:var(--vellum);gap:8px;padding-inline:12px;border:1px solid var(--line-gold);border-radius:7px;background:#d4b4830a}
+.quickbook .preview-problem{top:0}
+.quickbook .stage-title strong{font:600 16px/1.15 var(--serif)}
+.quickbook .stage-actions button{min-height:36px}
+.finish-panel{min-height:0;flex:1;display:flex;flex-direction:column}
+.finish-tools,.writing-modes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.finish-tools button,.writing-modes button{position:relative;min-width:0;min-height:44px;padding:0 3px;display:flex;align-items:center;gap:6px;justify-content:center;border:1px solid transparent;border-radius:7px;background:none;color:var(--muted);font-size:13px}
+.finish-tools button[aria-pressed=true]{color:var(--vellum);background:#d4b48316;border-color:#d4b48344}
+.finish-tools i{position:absolute;width:5px;height:5px;border-radius:50%;background:#a7c9a9;right:4px;top:5px}
+.writing-modes{grid-template-columns:1fr .85fr 1.1fr;padding:3px;border-radius:9px;background:#0c0d0f;border:1px solid var(--line)}
+.writing-modes button[aria-pressed=true]{background:#403830;color:#fff2d5}
+.writing-modes button,.finish-tools button{white-space:nowrap}
+.finish-tools button:hover,.writing-modes button:hover{color:white}
+.voice-list{display:grid;gap:12px;margin:16px 0 5px}
+.voice-list button{position:relative;text-align:left;background:#1a1b1d;border:1px solid #ffffff20;min-width:0;width:100%;padding:15px 16px;display:grid;gap:8px;border-radius:10px}
+.voice-list button[aria-pressed=true]{border-color:#c9aa7f;background:linear-gradient(110deg,#302820,#211f1e)}
+.voice-list button:hover{border-color:#eed0a7}
+.voice-list button span{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font:600 12px/1.35 var(--sans);letter-spacing:.08em}
+.voice-list button strong{color:#f8ebdc;font:600 20px/1.32 var(--serif);letter-spacing:.03em}
+.voice-list button small{font-size:13px;line-height:1.65;color:#d3cbc0}
+.voice-details summary{cursor:pointer;line-height:44px;font-size:13px;color:var(--muted)}
+.voice-details p{font:15px/1.75 var(--serif);margin-bottom:12px;color:#ded5c6}
+.write-from{width:100%;min-height:44px;justify-content:space-between}
+.finish-note,.quiet-card p{margin:12px 0}
+.quiet-card{padding:22px 2px}
+.quiet-card strong{font:600 20px/1.4 var(--serif);color:var(--vellum)}
+.more-panel>.editor-section{border-bottom:1px solid var(--line);border-top:0;margin:0 0 16px;padding:0 0 8px}
+.more-panel .lock-fields{margin:8px 0 12px}
+@media(min-width:741px){
+ .quickbook .workspace.has-photos:not(.focus-mode){grid-template-columns:clamp(345px,29vw,405px) minmax(0,1fr)}
+ .quickbook .is-new .sample-tile .theme-art{aspect-ratio:1.74}
+ .quickbook .sample-tile .theme-art{height:auto}
+ .quickbook .editor-scroll{padding:19px}
+ .quickbook .has-photos .theme-grid{gap:12px}
+ .quickbook .is-new .category-filters button{font-size:13px;padding-inline:16px}
+}
+@media(max-width:740px){
+ .quickbook .topbar{min-height:53px;gap:7px;padding:5px 11px}
+ .quickbook .identity>div:last-child,.quickbook .album-picker b,.quickbook .save-state,.quickbook .device-switch{display:none}
+ .quickbook .topbar:not(:has(.export-action)) .identity>div:last-child{display:block}
+ .quickbook .album-picker{min-height:40px;max-width:none;font-size:12px;gap:5px;padding:6px 8px}
+ .quickbook .export-action,.quickbook .create-work{min-height:40px;font-size:12px;gap:3px}
+ .quickbook .create-work{padding-inline:3px}
+ .quickbook .workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden}
+ .quickbook .workspace.has-photos.flow-finish:not(.focus-mode){grid-template-rows:minmax(0,1.4fr) minmax(186px,1fr)}
+ .quickbook .workspace.has-photos:not(.flow-finish):not(.focus-mode) .stage{display:none}
+ .quickbook .workspace .stage{height:auto;min-height:0;order:-1}
+ .quickbook .editor{overflow:hidden}
+ .quickbook .editor-scroll,.quickbook .is-new .editor-scroll{padding:13px 14px 31px;overflow-y:auto}
+ .quickbook .is-new .editor-scroll{padding-top:21px}
+ .quickbook .is-new .theme-grid,.quickbook .theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .quickbook .is-new .sample-caption,.quickbook .sample-caption{padding:10px}
+ .quickbook .is-new .sample-caption strong,.quickbook .sample-caption strong{font-size:15px}
+ .quickbook .is-new .sample-caption small,.quickbook .sample-caption small{font-size:11px}
+ .quickbook .is-new .trip-collection{margin-bottom:13px;padding:8px 9px}
+ .quickbook .is-new .trip-collection strong{font-size:15px}
+ .quickbook .category-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-block:10px 13px;gap:5px}
+ .quickbook .category-filters button{min-width:0;font-size:clamp(11px,3.2vw,13px);padding-inline:2px;min-height:38px;white-space:nowrap}
+ .workflow-steps{justify-content:space-between;gap:5px;padding:0 11px 7px}
+ .workflow-steps button{flex:1;font-size:13px;gap:5px;padding:0 4px}
+ .workflow-steps button::after{display:none}
+ .quickbook .stage-toolbar{min-height:42px;padding:3px 12px}
+ .quickbook .stage-title small{display:none}
+ .quickbook .stage-title strong{font-size:14px}
+ .quickbook .stage-tools .icon-button{width:38px;min-height:36px}
+ .quickbook .stage-canvas{padding:0 8px}
+ .quickbook .stage-foot{height:47px;font-size:10px}
+ .quickbook .stage-foot .film-shortcut{min-height:38px;font-size:12px}
+ .quickbook .finish-tools{padding:5px 9px;gap:3px}
+ .quickbook .finishing-scroll{padding-top:10px}
+ .quickbook .voice-list{margin-top:11px;gap:9px}
+ .quickbook .voice-list button{padding:11px 14px;gap:6px}
+ .quickbook .voice-list button strong{font-size:18px}
+ .quickbook .voice-list button small{font-size:12px}
+ .quickbook .toast{bottom:12px;right:12px;pointer-events:none}
+ .quickbook .field input,.quickbook .field textarea,.quickbook .field select{font-size:16px}
+ .quickbook .practice-notice{display:flex;justify-content:space-between;align-items:center;padding:5px 10px;gap:10px}
+ .quickbook .practice-notice button{font-size:12px;white-space:nowrap;flex:none;padding-inline:6px}
+}
+@media(max-width:350px){
+ .quickbook .topbar{gap:4px;padding-inline:7px}
+ .quickbook .album-picker svg:first-child,.quickbook .create-work svg{display:none}
+ .quickbook .category-filters{gap:3px}
+ .quickbook .finish-tools button{gap:4px;font-size:12px}
+ .quickbook .writing-modes button{font-size:12px}
+ .quickbook .stage-foot span:first-child{display:none}
+}
+@media(max-height:540px) and (min-width:600px){
+ .quickbook .topbar{min-height:45px;padding-block:3px}
+ .quickbook .workflow-steps{padding-bottom:4px}
+ .quickbook .workspace.has-photos.flow-finish:not(.focus-mode){grid-template-columns:305px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ .quickbook .workspace.has-photos.flow-finish .stage{grid-column:2}
+ .quickbook .stage-toolbar{min-height:41px;padding-block:3px}
+ .quickbook .stage-foot{height:40px}
+ .quickbook .stage-foot span:last-child{display:none}
+}
+@media(max-width:740px) and (min-height:541px), (max-width:599px){
+ .quickbook .workspace.has-photos.flow-finish:has(.finish-panel[data-expanded="true"]){grid-template-rows:minmax(0,1fr) minmax(220px,1.22fr)}
+ .quickbook .workspace.has-photos.flow-finish:has(.finish-panel[data-expanded="false"]){grid-template-rows:minmax(0,1fr) auto}
+ .quickbook .finish-panel[data-expanded="false"] .finish-tools{padding-block:8px calc(8px + env(safe-area-inset-bottom))}
+ .quickbook .finish-panel[data-expanded="false"] .finish-tools button{color:var(--vellum);background:#242222}
+}
+
+.quickbook .practice-choice{display:grid;justify-items:start;gap:13px;color:var(--muted);font-size:14px;line-height:1.75}
+.quickbook .practice-choice button{min-height:44px}
+.quickbook.atelier:has(.native-updater){display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:calc(100dvh - var(--native-inset-top,0px) - var(--native-inset-bottom,0px));min-height:0}
+.quickbook.atelier .native-updater{order:0}
+@media(max-width:599px) and (max-height:540px){
+ .quickbook .workspace.has-photos.flow-finish:has(.finish-panel[data-expanded="true"]){grid-template-rows:0 minmax(0,1fr)}
+ .quickbook .workspace.has-photos.flow-finish:has(.finish-panel[data-expanded="true"]) .stage{visibility:hidden;overflow:hidden}
+ .quickbook .stage-foot{height:40px}
+ .quickbook .stage-toolbar{min-height:38px}
+}

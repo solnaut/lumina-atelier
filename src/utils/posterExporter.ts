@@ -78,7 +78,7 @@ async function renderDiploma(album: Album) {
     ctx.restore();
   }
   function text(value: string, y: number, size: number, color: string, count = 1, maximum = 790) {
-    if (!value) return;
+    if (album.hideCopy || !value) return;
     ctx.fillStyle = color; ctx.font = size+'px '+fonts[atmosphere.font]; ctx.textAlign = 'center';
     lines(ctx,value,maximum,count).forEach((line,i) => ctx.fillText(line,width/2,y+i*size*1.16));
   }
@@ -89,6 +89,10 @@ async function renderDiploma(album: Album) {
   text(story.honor || story.subtitle,493,26,gold);
   const cover = coverOf(album);
   if (cover) {
+    if(album.hideCopy){
+      await drawPhoto(ctx,cover,84,84,width-168,height-168,filters[atmosphere.filter][1]);
+      return encodePoster(canvas);
+    }
     ctx.strokeStyle = gold; ctx.lineWidth = 2; ctx.strokeRect(263,535,474,330);
     ctx.fillStyle = '#fffaf0'; ctx.fillRect(270,542,460,316);
     await drawPhoto(ctx,cover,280,552,440,296,filters[atmosphere.filter][1]);
@@ -118,7 +122,8 @@ export async function renderPoster(album: Album, layout: PosterLayout): Promise<
   const columns = layout === 'film' ? 1 : 2;
   const row = layout === 'film' ? 435 : layout === 'instant' ? 390 : 344;
   const hero = layout === 'classic' && photos.length ? 480 : 0;
-  const height = 267 + hero + Math.ceil(photos.length / columns) * row + 116;
+  const top=album.hideCopy?52:267;
+  const height = top + hero + Math.ceil(photos.length / columns) * row + (album.hideCopy?52:116);
   if (height * 2 > 30000 || width * height * 4 > 65e6) throw new Error('照片较多，超出单张海报尺寸。可复制作品，分册导出海报。');
   const canvas = document.createElement('canvas');
   canvas.width = width * 2; canvas.height = height * 2;
@@ -126,6 +131,7 @@ export async function renderPoster(album: Album, layout: PosterLayout): Promise<
   ctx.scale(2, 2);
   const font = fonts[atmosphere.font];
   const text = (value: string, x: number, y: number, size: number, color = ink, family = font, max = width - margin * 2, count = 1) => {
+    if (album.hideCopy) return;
     ctx.fillStyle = color; ctx.font = size + 'px ' + family;
     lines(ctx,value,max,count).forEach((line,i) => ctx.fillText(line,x,y+i*size*1.16));
   };
@@ -142,13 +148,13 @@ export async function renderPoster(album: Album, layout: PosterLayout): Promise<
   text(story.subtitle, margin, 215, 22, ink);
   text([people(story), dateLabel(story.eventDate || story.startDate), story.location].filter(Boolean).join('  ·  '), margin, 249, 16, accent);
   if (hero) {
-    await drawPhoto(ctx, coverOf(album)!, margin, 267, width-margin*2, hero-18, filter);
-    ctx.strokeStyle = accent; ctx.strokeRect(margin-4,263,width-margin*2+8,hero-10);
+    await drawPhoto(ctx, coverOf(album)!, margin, top, width-margin*2, hero-18, filter);
+    ctx.strokeStyle = accent; ctx.strokeRect(margin-4,top-4,width-margin*2+8,hero-10);
   }
   if (!photos.length) text('此处留给你的第一张照片。', margin, 313, 20, accent);
   for (const [i, photo] of photos.entries()) {
     const boxWidth = (width-margin*2-20*(columns-1))/columns, x = margin + (i%columns)*(boxWidth+20);
-    const y = 267 + hero + Math.floor(i/columns)*row;
+    const y = top + hero + Math.floor(i/columns)*row;
     ctx.save();
     ctx.translate(x,y);
     if (layout === 'instant') {
@@ -174,6 +180,7 @@ export async function renderPoster(album: Album, layout: PosterLayout): Promise<
     }
     ctx.restore();
   }
+  if(album.hideCopy)return encodePoster(canvas);
   ctx.beginPath(); ctx.moveTo(margin,height-81); ctx.lineTo(width-margin,height-81); ctx.stroke();
   text(story.signature || '拾光画册工坊', margin,height-47,19,accent,fonts.handwritten);
   return encodePoster(canvas);

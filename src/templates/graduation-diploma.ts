@@ -6,8 +6,8 @@ const theme: Theme = {
   id:'graduation-diploma',title:'鎏金毕业礼',full:'精装毕业证书与青春纪念册',english:'DIPLOMA',category:'毕业纪念',accent:'#c79a4b',
   render: v => {
     const { story, photos } = v.album;
-    const institution = e(story.institution || story.location || '拾光学院');
-    const serial = e(story.serialNo || 'NO. 2026-LUMINA');
+    const institution = e(story.institution || story.location || (v.album.writing?'毕业纪念':'拾光学院'));
+    const serial = e(story.serialNo || (v.album.writing?'CLASS BOOK':'NO. 2026-LUMINA'));
     return `<main class="ceremony diploma">
       <header class="ceremony-header">${brand}<span class="ceremony-kicker">COMMENCEMENT / 毕业纪念</span></header>
       <div class="diploma-stage" data-diploma-folder>

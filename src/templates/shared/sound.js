@@ -1,4 +1,4 @@
-function soundController(initial, embedded) {
+function soundController(initial, embedded, volume = .65, label) {
   const button = document.querySelector('[data-audio-toggle]');
   const status = document.querySelector('[data-audio-status]');
   const sceneButtons = [...document.querySelectorAll('[data-sound-scene]')];
@@ -6,6 +6,7 @@ function soundController(initial, embedded) {
   const vinylButton = document.querySelector('[data-vinyl-toggle]');
   let selected = initial, playing = false, context, mix, timer, noise, player, generation = 0;
   const labels = { box: '轻柔八音盒', piano: '午后钢琴琶音', sea: '海浪微风', campus: '毕业晚风钟声', local: '本地音乐', off: '背景音乐' };
+  if (label && initial !== 'off') labels[initial] = label;
   const update = () => {
     if (button) {
       button.setAttribute('aria-pressed', String(playing));
@@ -13,7 +14,8 @@ function soundController(initial, embedded) {
     }
     vinyl.forEach(el => el.classList.toggle('playing', playing));
     vinylButton?.setAttribute('aria-pressed', String(playing));
-    if (vinylButton) vinylButton.textContent = playing ? '暂停播放' : '开始播放';
+    if (vinylButton) vinylButton.textContent = selected === 'off'
+      ? (playing ? '停止转盘' : '无声转盘') : (playing ? '暂停播放' : '开始播放');
     sceneButtons.forEach(el => el.setAttribute('aria-pressed', String(playing && el.dataset.soundScene === selected)));
   };
   const showError = message => {
@@ -92,11 +94,12 @@ function soundController(initial, embedded) {
     selected = scene;
     const token = generation;
     playing = true; update();
+    if (scene === 'off') return; // The silent turntable is purely visual.
     try {
-      if (scene === 'local') {
+      if (scene === initial && embedded) {
         player ??= new Audio(embedded);
         player.loop = true;
-        player.volume = .55;
+        player.volume = volume;
         await player.play();
       } else {
         const AudioEngine = window.AudioContext || window.webkitAudioContext;
@@ -106,7 +109,7 @@ function soundController(initial, embedded) {
         if (token !== generation) return;
         mix = context.createGain();
         mix.gain.setValueAtTime(0, context.currentTime);
-        mix.gain.linearRampToValueAtTime(scene === 'sea' ? .6 : .74, context.currentTime + 1.1);
+        mix.gain.linearRampToValueAtTime(volume * (scene === 'sea' ? .86 : 1), context.currentTime + 1.1);
         mix.connect(context.destination);
         if (scene === 'sea') wave();
         else melody(scene);
@@ -115,10 +118,14 @@ function soundController(initial, embedded) {
       if (token === generation) { stop(); showError('这段音频无法播放，请试试其他声景。'); }
     }
   }
-  button?.addEventListener('click', () => playing ? stop() : play(selected === 'off' ? 'box' : selected));
-  vinylButton?.addEventListener('click', () => playing ? stop() : play(selected === 'off' ? 'campus' : selected));
+  button?.addEventListener('click', () => playing ? stop() : play(selected));
+  vinylButton?.addEventListener('click', () => playing ? stop() : play(selected));
   sceneButtons.forEach(el => el.addEventListener('click', () =>
     playing && selected === el.dataset.soundScene ? stop() : play(el.dataset.soundScene)));
-  window.addEventListener('pagehide', stop, { once: true });
+  window.addEventListener('message', event => {
+    if (window.parent !== window && event.source === window.parent && event.data === 'lumina:stop-background') stop();
+  });
+  window.addEventListener('pagehide', stop);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
   update();
 }

@@ -1,5 +1,5 @@
 import type { Film, FilmCut } from './filmFrames';
-import { box, clamp, dot, ease, line, mix, pad, polygon, print, shade } from './filmCuts';
+import { copyHidden, box, clamp, dot, ease, line, mix, pad, polygon, print, shade } from './filmCuts';
 import type { Ctx, FilmPainter, Layer } from './filmCuts';
 
 type Area=[number,number,number,number];
@@ -25,6 +25,7 @@ function stroke(c:Ctx,color:string,weight:number,[x,y,w,h]:Area) {
 // Wrap in drawing space, not at an arbitrary character count. Keep short Chinese
 // captions completely inside their box, shrink long ones, and avoid orphan punctuation.
 function words(c:Ctx,message:string,[x,y,w,h]:Area,size:number,fg:string,font=serif,lines=2,left=false) {
+  if (copyHidden(c)) return;
   if (!message) return;
   const chars=Array.from(message.replace(/\s+/g,' ').slice(0,260));
   let result:string[]=[];

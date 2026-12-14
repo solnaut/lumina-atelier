@@ -7,6 +7,7 @@ const theme: Theme = {
   id:'time-capsule',title:'时光胶囊',full:'未来启封与星图时间轴',english:'TIME CAPSULE',category:'创意互动',accent:'#4db8b0',
   render: v => {
     const { story, photos } = v.album;
+    const unset=v.album.writing&&!story.startDate&&!story.eventDate?' hidden':'';
     const points = photos.map((_,i) => [
       Number((8 + 84*(i+.5)/photos.length).toFixed(2)),
       Number((50 + 32*Math.sin(i*1.77+.65)).toFixed(2)),
@@ -17,8 +18,8 @@ const theme: Theme = {
         <div class="capsule-door capsule-door-left" aria-hidden="true"></div><div class="capsule-door capsule-door-right" aria-hidden="true"></div>
         <div class="capsule-center"><div class="capsule-ring" aria-hidden="true"><span>✧</span></div>
           <span class="ceremony-kicker">${e(story.serialNo || 'CAPSULE–001')}</span><h1>${v.title}</h1><p>${v.subtitle}</p>
-          <dl class="capsule-dates"><div><dt>封存</dt><dd>${dateLabel(story.startDate) || '—'}</dd></div><div><dt>启封</dt><dd>${dateLabel(story.eventDate) || '—'}</dd></div></dl>
-          <div class="capsule-clock" data-capsule-clock data-target="${e(dateValue(story.eventDate))}" data-start="${e(dateValue(story.startDate))}">
+          <dl class="capsule-dates"${unset}><div><dt>封存</dt><dd>${dateLabel(story.startDate) || '—'}</dd></div><div><dt>启封</dt><dd>${dateLabel(story.eventDate) || '—'}</dd></div></dl>
+          <div class="capsule-clock" data-capsule-clock${unset} data-target="${e(dateValue(story.eventDate))}" data-start="${e(dateValue(story.startDate))}">
             <span data-capsule-clock-label>启封计时</span><div>${['天','时','分','秒'].map(unit => '<span><b>00</b> '+unit+'</span>').join('')}</div></div>
           <button type="button" class="ceremony-action" data-capsule-open aria-expanded="false">启封时光胶囊</button>
           <div data-capsule-message hidden>${paragraphs(story.intro)}</div>

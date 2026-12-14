@@ -35,7 +35,7 @@ export default {
             <ol>${photos.map((p,i)=>`<li>${v.viewPhoto(i)}<div><b>${photoTitle(p,i)}</b><small>${detail(p)}</small></div></li>`).join('')}</ol>
           </div>
           <div class="phone-music" data-phone-page="music" hidden><div class="vinyl" data-vinyl aria-hidden="true"><i>✦</i></div><h3>私藏声景</h3>
-            <div class="sound-list">${Object.entries(scenes).map(([key,label])=>`<button type="button" data-sound-scene="${key}" aria-pressed="false">${icon('play')} ${label}</button>`).join('')}</div>
+            <div class="sound-list">${Object.entries(scenes).filter(([key])=>['box','piano','sea','campus'].includes(key)).map(([key,label])=>`<button type="button" data-sound-scene="${key}" aria-pressed="false">${icon('play')} ${label}</button>`).join('')}</div>
           </div>
         </section>
         <span class="home-indicator" aria-hidden="true"></span>

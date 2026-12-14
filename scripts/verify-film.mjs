@@ -329,7 +329,9 @@ async function exportedCuts(browser,wide) {
   await button(page,'取消').click();
   for (const [i,theme] of cuts.entries()) {
     const cut=['duet','comic','atlas'][i];
+    await page.locator('[data-step="themes"]').click();
     await page.locator('[data-theme="'+theme+'"]').click();
+    await page.locator('[data-step="finish"]').click();
     await button(page,'预览短片').click();
     await button(page,'暂停预览').waitFor();
     assert.equal(await selector(page).inputValue(),cut);
@@ -434,6 +436,7 @@ async function controls(browser) {
   await button(page,'收起预览').click();
   await button(page,'取消').click();
   await page.locator('[data-theme="field-atlas"]').click();
+  await page.locator('[data-step="finish"]').click();
   await button(page,'预览短片').click();
   assert.equal(await selector(page).inputValue(),'atlas');
   await button(page,'暂停预览').click();

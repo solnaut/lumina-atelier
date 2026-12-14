@@ -341,12 +341,17 @@ async function studioTests(context,url) {
   });
   await page.goto(url);
   const frame=page.frameLocator('iframe');
+  await page.locator('.theme-card').first().waitFor();
+  assert.equal(await page.locator('iframe').count(),0,'First launch must not create a demo wedding album');
+  await page.getByRole('button',{name:'打开本地作品库'}).click();
+  await page.locator('.library-demos').getByRole('button',{name:/暮春之约/}).click();
   await frame.locator('h1').waitFor();
   assert.equal(await frame.locator('h1').textContent(),'暮春之约');
   await shot(page,'workbench');
   await page.getByRole('button',{name:'手机',exact:true}).click();
   assert.equal(Math.round((await page.locator('iframe').boundingBox()).width),390);
   await page.getByRole('button',{name:'桌面',exact:true}).click();
+  await page.getByRole('button',{name:'选模板',exact:true}).click();
   await page.locator('.category-filters').getByRole('button',{name:'旅行纪实'}).click();
   assert.equal(await page.locator('.theme-card').count(),4);
   await page.locator('.category-filters').getByRole('button',{name:'全部'}).click();
@@ -359,7 +364,8 @@ async function studioTests(context,url) {
   const exact=(await downloadBuffer(exported[0])).toString('utf8');
   assert.equal(exact,await page.locator('iframe').getAttribute('srcdoc'));
 
-  await page.getByRole('button',{name:'故事',exact:true}).click();
+  await page.getByRole('button',{name:'看成品',exact:true}).click();
+  await page.getByRole('button',{name:'文案',exact:true}).click();
   await page.getByLabel('画册标题').fill('重开保留的画册');
   await check(page,'.save-state','已保存至本机');
   await page.reload();
@@ -368,7 +374,8 @@ async function studioTests(context,url) {
   await page.getByRole('button',{name:'打开本地作品库'}).click();
   await page.getByRole('button',{name:/阿那亚的夏末海风/}).click();
   await frame.locator('.ticket').waitFor();
-  await page.getByRole('button',{name:'照片',exact:true}).click();
+  await page.getByRole('button',{name:'传照片',exact:true}).click();
+  await page.getByRole('button',{name:'继续编辑这个示例',exact:true}).click();
   await page.locator('.photo-panel input[type=file]').setInputFiles({name:'EXIF测试.jpg',mimeType:'image/jpeg',buffer:exifJPEG()});
   await page.waitForFunction(() => document.querySelectorAll('.photo-row').length===6);
   assert.equal(await page.getByLabel('拍摄日期').inputValue(),'2026-02-04T14:35:02');
@@ -381,14 +388,17 @@ async function studioTests(context,url) {
   assert.match(await page.locator('.photo-row').first().textContent(),/EXIF测试/);
   await page.locator('.photo-row').first().getByRole('button',{name:'设为封面'}).click();
 
-  await page.getByRole('button',{name:'氛围',exact:true}).click();
+  await page.getByRole('button',{name:'看成品',exact:true}).click();
+  await page.getByRole('button',{name:'画面',exact:true}).click();
   await page.getByRole('button',{name:'提取封面主色'}).click();
+  await page.getByRole('button',{name:'音乐',exact:true}).click();
   await page.locator('input[accept=".mp3,.m4a,.ogg,.wav"]').setInputFiles({name:'微风.wav',mimeType:'audio/wav',buffer:wave()});
   await page.waitForFunction(() => document.querySelector('.sound-upload')?.textContent.includes('微风.wav'));
   await frame.locator('[data-audio-toggle]').click();
   await frame.locator('[data-audio-toggle][aria-pressed="true"]').waitFor();
 
-  await page.getByRole('button',{name:'故事',exact:true}).click();
+  await page.getByRole('button',{name:'看成品',exact:true}).click();
+  await page.getByRole('button',{name:'更多',exact:true}).click();
   await page.getByLabel('院校 / 机构').fill('拾光纪念馆');
   await page.getByLabel('专业 / 荣誉称号').fill('三周年纪念');
   await page.getByLabel('编号',{exact:true}).fill('LP-026');
@@ -449,16 +459,20 @@ async function studioTests(context,url) {
   await page.getByRole('button',{name:'确认删除'}).click();
   await page.getByRole('button',{name:/盛夏毕业礼/}).click();
   await frame.locator('[data-diploma-folder]').waitFor();
-  await page.getByRole('button',{name:'氛围',exact:true}).click();
+  await page.getByRole('button',{name:'看成品',exact:true}).click();
+  await page.getByRole('button',{name:'画面',exact:true}).click();
   assert.equal(await page.getByLabel('动态氛围特效').inputValue(),'confetti');
+  await page.getByRole('button',{name:'音乐',exact:true}).click();
   assert.equal(await page.getByLabel('声景').inputValue(),'campus');
+  await page.getByRole('button',{name:'画面',exact:true}).click();
   await frame.locator('[data-cinema-open]').waitFor();
-  await page.getByRole('switch',{name:'显示电影放映按钮'}).uncheck();
+  await page.getByRole('switch',{name:'显示照片轮播按钮'}).uncheck();
   await frame.locator('[data-cinema-open]').waitFor({state:'detached'});
   await page.getByRole('button',{name:'打开本地作品库'}).click();
-  await page.getByRole('button',{name:'空白作品'}).click();
-  await frame.locator('.empty-chapter').waitFor();
-  assert.equal(await frame.locator('h1').textContent(),'未命名画册');
+  await page.getByRole('button',{name:'空白作品',exact:true}).click();
+  await page.locator('.theme-card').first().waitFor();
+  assert.equal(await page.locator('iframe').count(),0,'空白作品不应展示虚构样片');
+  assert.equal(await page.locator('.album-picker b').textContent(),' / 未命名画册');
   await page.evaluate(async album => {
     const legacy = {...album,id:'legacy-album',story:{...album.story,title:'旧版画册',lock:false}};
     for (const key of ['institution','honor','serialNo']) delete legacy.story[key];
@@ -477,11 +491,13 @@ async function studioTests(context,url) {
   },decoded.album);
   await page.reload();
   assert.equal(await frame.locator('h1').textContent(),'旧版画册');
-  await page.getByRole('button',{name:'故事',exact:true}).click();
+  await page.getByRole('button',{name:'看成品',exact:true}).click();
+  await page.getByRole('button',{name:'更多',exact:true}).click();
   for (const label of ['院校 / 机构','专业 / 荣誉称号','编号']) assert.equal(await page.getByLabel(label,{exact:true}).inputValue(),'');
-  await page.getByRole('button',{name:'氛围',exact:true}).click();
+  await page.getByRole('button',{name:'看成品',exact:true}).click();
+  await page.getByRole('button',{name:'画面',exact:true}).click();
   assert.equal(await page.getByLabel('动态氛围特效').inputValue(),'auto');
-  assert.equal(await page.getByRole('switch',{name:'显示电影放映按钮'}).isChecked(),true);
+  assert.equal(await page.getByRole('switch',{name:'显示照片轮播按钮'}).isChecked(),true);
   assert.deepEqual(outside,[]);
   assert.deepEqual(errors,[]);
 }
@@ -590,7 +606,7 @@ async function audioExportTests(browser,url) {
     },scene).then(handle=>handle.jsonValue());
     await click('导出作品');
     const embed=page.getByLabel('内嵌本地音频');
-    if (optOut) await embed.uncheck();
+    if(scene==='local'){assert.equal(await embed.isChecked(),false);if(!optOut)await embed.check();}
     const checked=await embed.isChecked(), enabled=await embed.isEnabled();
     const html=(await download('下载互动网页')).toString('utf8');
     const music=await page.evaluate(source=>{
@@ -604,7 +620,9 @@ async function audioExportTests(browser,url) {
     await page.goto(url);
     await click('打开本地作品库');
     await click('空白作品');
-    await click('氛围');
+    await page.locator('[data-theme="travel-passport"]').click();
+    await page.locator('.photo-panel input[type=file]').setInputFiles({name:'test.jpg',mimeType:'image/jpeg',buffer:exifJPEG()});
+    await click('音乐');
     await page.locator('input[accept=".mp3,.m4a,.ogg,.wav"]').setInputFiles({
       name:'本地配乐.wav',mimeType:'audio/wav',buffer:bytes,
     });
@@ -623,7 +641,7 @@ async function audioExportTests(browser,url) {
       name:'离线测试.lumina.json',mimeType:'application/json',buffer:project,
     });
     await page.locator('.library-modal').waitFor({state:'hidden'});
-    await click('氛围');
+    await click('音乐');
     assert.equal(await page.getByLabel('声景').inputValue(),'sea');
     await exportScene('local');
     assert.deepEqual(results,{

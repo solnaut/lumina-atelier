@@ -42,7 +42,16 @@ export function polygon(c:Ctx,points:Point[],fill?:string) {
   c.closePath();
   if (fill) { c.fillStyle=fill; c.fill(); }
 }
+const mutedText = new WeakSet<Ctx>();
+export const copyHidden=(ctx:Ctx)=>mutedText.has(ctx);
+export function withoutCopy(ctx:Ctx,paint:FilmPainter,phase:number) {
+  mutedText.add(ctx);
+  try { paint(ctx,phase,1); }
+  finally { mutedText.delete(ctx); }
+}
+
 export function print(c:Ctx,s:string,x:number,y:number,size:number,color:string,font=mono) {
+  if (copyHidden(c)) return;
   c.textAlign='center'; c.textBaseline='middle'; c.fillStyle=color;
   c.font='bold '+size+'px '+font; c.fillText(s,x,y);
 }

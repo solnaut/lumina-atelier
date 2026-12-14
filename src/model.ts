@@ -1,3 +1,4 @@
+import { musicTitles } from './utils/musicCatalog';
 export const themeIds = [
   'wedding-cinema', 'oriental-romance', 'polaroid-desk', 'editorial-gallery', 'travel-passport',
   'orbit-3d', 'film-darkroom', 'pocket-memory-os', 'kyoto-minimal', 'vintage-gazette',
@@ -17,7 +18,7 @@ export const filters = {
 } as const;
 export type Filter = keyof typeof filters;
 export const fontNames = { serif: '典雅衬线', modern: '现代极简', handwritten: '温润手写' } as const;
-export const scenes = { box: '轻柔八音盒', piano: '午后钢琴琶音', sea: '海浪微风', campus: '毕业晚风钟声' } as const;
+export const scenes = { ...musicTitles, box: '轻柔八音盒', piano: '午后钢琴琶音', sea: '海浪微风', campus: '毕业晚风钟声' } as const;
 export type Scene = keyof typeof scenes;
 export const effects = {
   auto: '随主题自动', none: '纯净无特效', stardust: '流光星尘', petals: '漫天花瓣',
@@ -28,6 +29,8 @@ export type Camera = { model: string; focal: string; aperture: string; shutter: 
 export type MomentClip = { src: string; durationMs: number };
 export type Photo = {
   clip?: MomentClip;
+  /** true: editable suggestion, false: explicitly edited (even if intentionally blank). */
+  suggestedTitle?: boolean; suggestedCaption?: boolean;
   id: string; src: string; thumb: string; width: number; height: number; color: string;
   title: string; date: string; place: string; caption: string; secret: string; camera: Camera;
 };
@@ -40,9 +43,14 @@ export type Story = {
 export type Atmosphere = {
   filter: Filter; font: keyof typeof fontNames; accent: string; grain: boolean;
   effect: Effect; slideshow: boolean;
+  musicVolume?: number;
   music: 'off' | 'local' | Scene; audio: string; audioName: string;
 };
+export type Writing = {mode:'template'|'manual'|'none';voice:0|1};
 export type Album = {
+  writing?: Writing;
+  /** Only present on a derived presentation, never read from an imported project. */
+  hideCopy?: boolean;
   id: string; name: string; theme: ThemeId; story: Story; atmosphere: Atmosphere;
   photos: Photo[]; coverId: string; updatedAt: number;
 };
@@ -54,7 +62,7 @@ export const emptyStory: Story = {
   institution: '', honor: '', serialNo: '',
 };
 export const defaults: Atmosphere = {
-  filter: 'original', font: 'serif', accent: '', grain: false, music: 'off', audio: '', audioName: '',
+  filter: 'original', font: 'serif', accent: '', grain: false, musicVolume:.65, music: 'off', audio: '', audioName: '',
   effect: 'auto', slideshow: true,
 };
 export const newId = () => globalThis.crypto.randomUUID();

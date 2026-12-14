@@ -6,7 +6,7 @@ import type { FilmCut, FilmTempo } from './filmFrames';
 export const travelStyles={
   radio: {
     name:'窗外一站 · 夜行编排',
-    detail:'街口分成上下两拍，霓虹在错格里换台，站灯一路退到窗后。只做光影，不会加入声音。',
+    detail:'街口分成上下两拍，霓虹在错格里换台，站灯一路退到窗后。',
     acts:['街口','霓虹','归途'],
   },
   mist: {

@@ -6,6 +6,7 @@ const theme: Theme = {
   id:'magic-book',title:'立体精装翻书',full:'3D 硬壳双页翻动立体画册',english:'FOLIO BOOK',category:'艺术展览',accent:'#9b6b43',
   render: v => {
     const { story, photos } = v.album;
+    const sheets=photos.length+(v.album.hideCopy?1:2);
     return `<main class="ceremony folio-book">
       <header class="ceremony-header">${brand}<span class="ceremony-kicker">HARDCOVER FOLIO / 私人藏书</span></header>
       <section data-book tabindex="0" aria-label="立体画册，使用左右方向键翻页">
@@ -18,16 +19,16 @@ const theme: Theme = {
               <h2>${e(p.title || '纪念照 '+pad(i+1))}</h2>${paragraphs(p.caption)}
               ${p.secret ? '<details><summary>翻开页角私语</summary>'+paragraphs(p.secret)+'</details>' : ''}</div>
           </article>`).join('')}
-          <article class="book-sheet book-colophon" data-book-sheet hidden><div class="book-face"><span class="ceremony-kicker">COLOPHON</span><h2>写在最后</h2></div>
-            <div class="book-face book-text">${paragraphs(story.ending)}<p class="ceremony-sign">${v.mark}</p></div></article>
+          ${v.album.hideCopy?'':`<article class="book-sheet book-colophon" data-book-sheet hidden><div class="book-face"><span class="ceremony-kicker">COLOPHON</span><h2>写在最后</h2></div>
+            <div class="book-face book-text">${paragraphs(story.ending)}<p class="ceremony-sign">${v.mark}</p></div></article>`}
         </div>
         <div class="book-toolbar ceremony-controls">
           <button type="button" data-book-step="-1" aria-label="上一页" disabled>${icon('left')}</button>
-          <output data-book-page-num aria-live="polite">01 / ${pad(photos.length+2)}</output>
-          <button type="button" data-book-step="1" aria-label="下一页">${icon('right')}</button>
+          <output data-book-page-num aria-live="polite">01 / ${pad(sheets)}</output>
+          <button type="button" data-book-step="1" aria-label="下一页"${sheets<2?' disabled':''}>${icon('right')}</button>
           <button type="button" data-book-auto aria-pressed="false">自动翻阅</button>
         </div>
-        <div class="book-dots" aria-label="画册页码">${Array.from({length:photos.length+2},(_,i) => `<button type="button" data-book-jump="${i}" aria-label="跳到第 ${i+1} 页" aria-pressed="${i===0}"></button>`).join('')}</div>
+        <div class="book-dots" aria-label="画册页码">${Array.from({length:sheets},(_,i) => `<button type="button" data-book-jump="${i}" aria-label="跳到第 ${i+1} 页" aria-pressed="${i===0}"></button>`).join('')}</div>
       </section>
     </main>`;
   },

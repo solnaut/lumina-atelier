@@ -17,7 +17,7 @@ function mountAlbum(payload) {
   bindTiltCards();
   if (payload.slideshow) bindCinemaShow(payload.photos);
   bindCeremonies(payload.photos, burst);
-  soundController(payload.music, payload.audio);
+  soundController(payload.music, payload.audio, payload.musicVolume, payload.musicLabel);
 }
 function decode64(text) {
   const binary = atob(text);

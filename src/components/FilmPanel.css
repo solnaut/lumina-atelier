@@ -81,3 +81,5 @@
   .film-room[data-film-sample] .film-monitor{--screen:clamp(186px,35dvh,385px)}
   .film-room[data-film-sample] .film-focus .film-monitor{--screen:max(170px,calc(100dvh - 234px))}
 }
+.film-music{display:flex;align-items:flex-start;gap:6px;color:var(--gold);font-size:12px;line-height:1.6}
+.film-music input{flex:none;accent-color:var(--gold);margin:3px 0 0}

@@ -1,6 +1,6 @@
 import { coverOf, filters, hexColor, safeImage } from '../model';
 import type { Album, ThemeId } from '../model';
-import { makeCut, preparePhoto } from './filmCuts';
+import { makeCut, preparePhoto, withoutCopy } from './filmCuts';
 import { essayCut, paintCredits, paintStoryNote, isEssay } from './filmEditorial';
 import type { FilmPainter } from './filmCuts';
 import { themeMap } from '../templates';
@@ -96,7 +96,7 @@ const round=(n:number)=>Math.round(n*20)/20;
 // cancels the whole sample rather than combining a stale script and a new picture.
 export function storyboard(album:Album,shape:FilmShape,tempo:FilmTempo,cut=defaultCut(album.theme),sample?:SampleFilm) {
   const {atmosphere,photos,story,theme}=album, wide=shape==='landscape';
-  const directed=!!sample;
+  const directed=!!sample, hideCopy=!directed && album.hideCopy===true;
   if (sample) cut=sample.cut;
   const byId=new Map(photos.map(p=>[p.id,p]));
   const script=sample?.scenes;
@@ -130,7 +130,7 @@ export function storyboard(album:Album,shape:FilmShape,tempo:FilmTempo,cut=defau
   const outro=round((closing ? 3.1 : directed ? (cut==='vows' ? 2.4 : 2.1) : 2)+creditSeconds);
   const cover=coverOf(album), opening=script?.find(scene=>scene.photoId===cover?.id);
   const shots:Shot[]=[{
-    src:invalidScript ? '' : cover?.src || '', text:story.title.trim() || '拾光画册', label:'封面',
+    src:invalidScript ? '' : cover?.src || '', text:hideCopy ? '' : story.title.trim() || '拾光画册', label:hideCopy?'开场':'封面',
     start:0,length:intro,section:-1,part:0,parts:1,
     heading:'',line:'',kind:'reveal',focus:center(opening),
   }];
@@ -151,12 +151,12 @@ export function storyboard(album:Album,shape:FilmShape,tempo:FilmTempo,cut=defau
     cursor=round(cursor+length);
   }));
   shots.push({
-    src:route==='mist' && reprise && !invalidScript ? byId.get(reprise.photoId)!.src : '',
-    text:closing || story.signature.trim() || '未完待续',label:creditSeconds?'落款 · 图像鸣谢':'落款',
+    src:hideCopy ? frames.at(-1)?.src || '' : route==='mist' && reprise && !invalidScript ? byId.get(reprise.photoId)!.src : '',
+    text:hideCopy ? '' : closing || story.signature.trim() || '未完待续',label:hideCopy?'尾声':creditSeconds?'落款 · 图像鸣谢':'落款',
     start:cursor,length:outro,section:groups.length,part:0,parts:1,
     heading:'',line:closing?safeCopy(story.signature):'',kind:'chapter',focus:center(reprise)});
   return {
-    cut,theme,route,directed,invalidScript,shots,credits,creditSeconds,sections:groups.length,seconds:round(cursor+outro),
+    cut,theme,route,directed,hideCopy,invalidScript,shots,credits,creditSeconds,sections:groups.length,seconds:round(cursor+outro),
     tempo,width:wide ? 1280 : 720,height:wide ? 720 : 1280,
     font:fonts[atmosphere.font],filter:filters[atmosphere.filter][1],
     accent:hexColor(atmosphere.accent) ? atmosphere.accent : themeMap[theme].accent,
@@ -224,9 +224,10 @@ async function classicShot(film: Film, index: number, signal: AbortSignal) {
   c.textAlign='center'; c.textBaseline='middle';
   const line = (y:number, length:number) => { c.fillStyle=accent; c.fillRect((w-length)/2,y,length,2); };
   const type = (s:string,y:number) => {
+    if (film.hideCopy) return;
     c.fillStyle='#f5e8d4'; c.font='18px Georgia, serif'; c.fillText(s,w/2,y);
   };
-  if (index === last) {
+  if (index === last && !film.hideCopy) {
     const glow = c.createRadialGradient(w*.5,h*.48,1,w*.5,h*.48,h*.78);
     glow.addColorStop(0,accent+'38'); glow.addColorStop(1,'#121315');
     c.fillStyle=glow; c.fillRect(0,0,w,h);
@@ -241,7 +242,12 @@ async function classicShot(film: Film, index: number, signal: AbortSignal) {
   const paint = (scale:number) => c.drawImage(image,(w-iw*scale)/2,(h-ih*scale)/2,iw*scale,ih*scale);
   c.save();
   c.filter=filter;
-  if (index === 0) {
+  if (film.hideCopy && (index===0 || index===last)) {
+    paint(Math.max(w/iw,h/ih));
+    c.restore();
+    c.fillStyle='#161a2033'; c.fillRect(0,0,w,h);
+    line(h*.91,86);
+  } else if (index === 0) {
     paint(Math.max(w/iw,h/ih));
     c.restore();
     const veil=c.createLinearGradient(0,0,0,h);
@@ -290,7 +296,7 @@ function composer(film:Film,signal:AbortSignal) {
   let page=-1;
   let layers: Promise<HTMLCanvasElement[]> | undefined;
   return async (index:number): Promise<FilmPainter> => {
-    if (film.cut==='cinema') {
+    if (film.cut==='cinema' || (film.hideCopy && (index===0 || index===film.shots.length-1))) {
       const shot=await classicShot(film,index,signal);
       return (ctx,phase,opacity)=>paintClassic(ctx,shot,phase,opacity);
     }
@@ -335,7 +341,8 @@ export async function prepareSequence(film: Film, signal: AbortSignal, from=0) {
     const end=index===shots.length-1, duration=shot.length-(end ? film.creditSeconds : 0);
     if (end && film.creditSeconds && elapsed>=duration) { paintCredits(ctx,film); return index; }
     const phase=elapsed/duration;
-    current(ctx,phase,1);
+    if (film.hideCopy) withoutCopy(ctx,current,phase);
+    else current(ctx,phase,1);
     if (film.directed && index===shots.length-1 && shot.line) paintStoryNote(ctx,film,index,phase);
     else if (film.directed && !isEssay(film.cut) && shot.heading+shot.line) paintStoryNote(ctx,film,index,phase);
     const remaining=shots[index+1]?.start-t;

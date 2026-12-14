@@ -113,7 +113,7 @@ async function run(browser) {
   };
   const rows=page.locator('.photo-row');
   async function openPhoto(index) {
-    await button(page,'照片').click();
+    await button(page,'传照片').click();
     const trigger=rows.nth(index).locator('.photo-detail-trigger');
     if (await trigger.getAttribute('aria-expanded')!=='true') await trigger.click();
   }

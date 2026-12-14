@@ -31,10 +31,15 @@ export async function importProject(file: File): Promise<Album> {
   if (!passwordOK(story.password)) { story.password = ''; story.lock = false; }
   album.story = story;
   album.theme = choice(data.theme, themeIds, album.theme);
+  const writing=record(data.writing);
+  if(writing.mode==='template'||writing.mode==='manual'||writing.mode==='none'){
+    album.writing={mode:writing.mode,voice:writing.voice===1?1:0};
+  }
   const mood = record(data.atmosphere);
   album.atmosphere = {
     filter: choice(mood.filter, Object.keys(filters) as (keyof typeof filters)[], defaults.filter),
     font: choice(mood.font, Object.keys(fontNames) as (keyof typeof fontNames)[], defaults.font),
+    musicVolume: typeof mood.musicVolume==='number' && Number.isFinite(mood.musicVolume) ? Math.max(0, Math.min(1,mood.musicVolume)) : .65,
     music: choice(mood.music, ['off', 'local', ...Object.keys(scenes) as (keyof typeof scenes)[]] as const, 'off'),
     accent: hexColor(mood.accent) ? mood.accent : '', grain: mood.grain === true,
     effect: choice(mood.effect, Object.keys(effects) as (keyof typeof effects)[], defaults.effect),
@@ -52,6 +57,8 @@ export async function importProject(file: File): Promise<Album> {
       width: dimension(photo.width), height: dimension(photo.height),
       color: hexColor(photo.color) ? photo.color : '#b5a58f',
       title: string(photo.title), place: string(photo.place), date: dateValue(string(photo.date)),
+      ...(typeof photo.suggestedTitle==='boolean'?{suggestedTitle:photo.suggestedTitle}:{}),
+      ...(typeof photo.suggestedCaption==='boolean'?{suggestedCaption:photo.suggestedCaption}:{}),
       caption: string(photo.caption), secret: string(photo.secret), camera: strings(emptyCamera, photo.camera),
     };
   });

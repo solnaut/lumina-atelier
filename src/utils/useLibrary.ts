@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { blankAlbum, defaults, emptyStory, newId } from '../model';
+import { defaults, emptyStory, newId } from '../model';
 import type { Album } from '../model';
-import { createDemo, preloadDemoArt } from './demoContent';
+import { freshAlbum } from './writing';
 import { deleteAlbum, listAlbums, saveAlbum } from './db';
 
 export function useLibrary(notify: (message: string) => void) {
@@ -71,7 +71,7 @@ export function useLibrary(notify: (message: string) => void) {
     markSavedIfIdle();
   }
   async function remove(album: Album) {
-    if (live.current.length === 1) await add(blankAlbum());
+    if (live.current.length === 1) await add(freshAlbum());
     flush();
     await enqueue(() => deleteAlbum(album.id));
     pending.current.delete(album.id);
@@ -100,8 +100,7 @@ export function useLibrary(notify: (message: string) => void) {
         };
       }).sort((a,b) => b.updatedAt-a.updatedAt);
       if (!loaded.length) {
-        await preloadDemoArt();
-        loaded.push(createDemo('vows'));
+        loaded.push({...freshAlbum(),name:'我的第一本画册'});
         await saveAlbum(loaded[0]);
       }
       if (!mounted) return;

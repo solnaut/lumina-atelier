@@ -1,3 +1,4 @@
+import { openScore, scoreFor, scoreLabel } from '../utils/musicPlayback';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import { Clapperboard, Download, Maximize2, Minimize2, Pause, Play, Square } from 'lucide-react';
@@ -17,7 +18,7 @@ type Props = {
   busy:boolean; setBusy:(busy:boolean)=>void; abortRef:RefObject<AbortController|null>;
 };
 
-function Playback({ file }: { file:Blob }) {
+function Playback({ file, audible }: { file:Blob; audible:boolean }) {
   const player=useRef<HTMLVideoElement>(null);
   useLayoutEffect(()=>{
     const url=URL.createObjectURL(file);
@@ -25,7 +26,7 @@ function Playback({ file }: { file:Blob }) {
     node.src=url;
     return ()=>{ node.pause(); node.removeAttribute('src'); node.load(); URL.revokeObjectURL(url); };
   },[file]);
-  return <video ref={player} className="film-playback" aria-label="短片回放" controls muted playsInline/>;
+  return <video ref={player} className="film-playback" aria-label="短片回放" controls muted={!audible} playsInline/>;
 }
 
 function clock(t:number) {
@@ -48,20 +49,26 @@ function FilmWorkspace({album,notify,close,busy,setBusy,abortRef,autoplay,sample
   const [shape,setShape]=useState<FilmShape>(()=>sampleFilm && album.photos.some(p=>p.width>=p.height) ? 'landscape' : 'portrait');
   const [tempo,setTempo]=useState<FilmTempo>(4.5);
   const [cut,setCut]=useState<FilmCut>(()=>sampleFilm?.cut || defaultCut(album.theme));
-  const [cursor,setCursor]=useState({at:0,playing:Boolean(autoplay)});
+  // Gallery previews never inherit a private score. Local tracks require a fresh,
+  // explicit grant on each open and on each change to the album snapshot.
+  const selection=useMemo(()=>sampleFilm ? undefined : scoreFor(album.atmosphere,true),[album,sampleFilm]);
+  const [include,setInclude]=useState(!!selection && selection.key!=='local');
+  const score=include ? selection : undefined;
+  const [cursor,setCursor]=useState({at:0,playing:Boolean(autoplay && !score)});
   const [time,setTime]=useState(0);
   const [focused,setFocused]=useState(false);
   const [confirmed,setConfirmed]=useState(false);
   const [movie,setMovie]=useState<Movie|null>(null);
   const [progress,setProgress]=useState<FilmProgress|null>(null);
   const [error,setError]=useState('');
-  const [formats]=useState(filmFormats);
+  const formats=useMemo(()=>filmFormats(!!score),[score]);
   const film=useMemo(()=>storyboard(album,shape,tempo,cut,sampleFilm),[album,shape,tempo,cut,sampleFilm]);
   const previewOnly=!!sampleFilm && sampleFilm.allowSave!==true;
   const authorized=!previewOnly && !film.invalidScript && (!album.story.lock || confirmed);
   const count=film.shots.length-2;
   const blocked=film.invalidScript ? '样片与分镜不匹配，请重新打开样册。' : !count ? '先在「照片」里加入至少一张照片。' : !formats.length && !previewOnly
-    ? '此设备可预览，但不支持录制短片。可改选「互动网页」分享照片。' : '';
+    ? score ? '此设备不能录制带配乐的短片。请关闭本次配乐，或改选「互动网页」。'
+      : '此设备可预览，但不支持录制短片。可改选「互动网页」分享照片。' : '';
   const status=formats.some(item=>item.label==='MP4') ? '优先 MP4，无法录制时改用 WebM。' : '本机使用 WebM 格式。';
   const shot=film.shots[shotAt(film,time)];
   const styleFor=(chosen:FilmCut)=>{
@@ -94,9 +101,10 @@ function FilmWorkspace({album,notify,close,busy,setBusy,abortRef,autoplay,sample
     document.addEventListener('visibilitychange',visibility);
     window.addEventListener('pagehide',pause);
     delete node.dataset.time;
-    void prepareSequence(film,signal,t).then(draw=>{
+    const audio=cursor.playing && score ? openScore(score,signal) : undefined;
+    void Promise.all([prepareSequence(film,signal,t),audio]).then(([draw,sound])=>{
       if (signal.aborted || abortRef.current) return;
-      let last=performance.now();
+      let last=performance.now(), anchor=0;
       const paint=()=>{
         draw(ctx,t); node.dataset.time=t.toFixed(3); setTime(t);
       };
@@ -104,7 +112,8 @@ function FilmWorkspace({album,notify,close,busy,setBusy,abortRef,autoplay,sample
         if (signal.aborted || abortRef.current) return;
         try {
           if (now-last>=1000/30-1) {
-            t=Math.min(film.seconds,t+Math.min(150,now-last)/1000); last=now; paint();
+            t=Math.min(film.seconds,sound ? cursor.at+sound.context.currentTime-anchor : t+Math.min(150,now-last)/1000);
+            last=now; paint();
           }
           if (t>=film.seconds) setCursor({at:t,playing:false});
           else frame=requestAnimationFrame(step);
@@ -113,13 +122,19 @@ function FilmWorkspace({album,notify,close,busy,setBusy,abortRef,autoplay,sample
       paint();
       if (cursor.playing) {
         if (document.hidden) pause();
-        else frame=requestAnimationFrame(step);
+        else {
+          if (sound) {
+            anchor=sound.context.currentTime;
+            sound.start(sound.context.destination,film.seconds,t);
+          }
+          frame=requestAnimationFrame(step);
+        }
       }
     }).catch(failed);
     return ()=>{
       stop(); document.removeEventListener('visibilitychange',visibility); window.removeEventListener('pagehide',pause);
     };
-  },[film,cursor,busy,movie,count,abortRef]);
+  },[film,cursor,busy,movie,count,abortRef,score]);
 
   async function record() {
     if (busy || abortRef.current || blocked || !authorized || !canvas.current) return;
@@ -135,7 +150,7 @@ function FilmWorkspace({album,notify,close,busy,setBusy,abortRef,autoplay,sample
     window.addEventListener('beforeunload',warn);
     try {
       hidden();
-      const result=await renderFilm(canvas.current,film,task.signal,setProgress);
+      const result=await renderFilm(canvas.current,film,task.signal,setProgress,score);
       if (!task.signal.aborted) setMovie(result);
     } catch (reason) {
       if (!(reason instanceof DOMException && reason.name==='AbortError')) {
@@ -165,9 +180,9 @@ function FilmWorkspace({album,notify,close,busy,setBusy,abortRef,autoplay,sample
     <div className="export-settings film-settings">
       {blocked && <p role="status">{blocked}</p>}
       {movie ? <>
-        <Playback file={movie.file}/>
+        <Playback file={movie.file} audible={!!score}/>
         <div className="film-metrics"><b>{style.name} · {movie.format.label} · {sizeLabel(movie.file.size)}</b>
-          <span>{film.width} × {film.height} · 静音</span></div>
+          <span>{film.width} × {film.height} · {score ? scoreLabel(score.key) : '静音'}</span></div>
       </> : count>0 && <>
         <div className="film-metrics"><b>{themeMap[album.theme].title} / {style.name}</b>
           <span>{sampleFilm?'导演分镜':cut===defaultCut(album.theme)?'画册推荐':'本次自选'} · {film.width} × {film.height}</span>
@@ -222,14 +237,22 @@ function FilmWorkspace({album,notify,close,busy,setBusy,abortRef,autoplay,sample
                 </>}
               </select>
             </label>
-            <div className="film-duration film-choice"><b>{film.seconds} 秒</b><span>{previewOnly?'静音 · 仅供预览':'约 '+sizeLabel(film.seconds*filmBitrate/8)}</span></div>
+            {!sampleFilm && selection && <label className="film-choice film-music">
+              <input type="checkbox" data-film-music checked={include} disabled={busy}
+                onChange={event=>{jump(0);setInclude(event.target.checked);}}/>
+              <span>{selection.key==='local' ? '我有权使用，并同意将本地音乐录入本次短片' : '加入配乐 · '+scoreLabel(selection.key)}
+                {' · '+Math.round(selection.volume*100)+'%'}</span>
+            </label>}
+            <div className="film-duration film-choice"><b>{film.seconds} 秒</b><span>{previewOnly?'静音 · 仅供预览':(score ? '带配乐' : '静音')+' · 约 '+sizeLabel(film.seconds*(filmBitrate+(score?128000:0))/8)}</span></div>
             {!blocked && !previewOnly && <span className="film-choice">本机生成，耗时约等于片长。{status}</span>}
           </div>
         </div>
       </>}
       {!!count && !progress && <p className="film-copy">{sampleFilm ?
         '公开图像编排。故事对白为创作，不代表图中人物的真实经历。图源见样册，不会改动你的作品。' :
-        '只用静态照片、画册标题和落款，不含动态瞬间原片、音轨、私语、地点字段或照片文件名。'}</p>}
+        (film.hideCopy ? '无字短片。' : '只用静态照片、画册标题和落款。')+
+        (score ? '配乐会跟随片长循环、淡入淡出。' : '未加入配乐。')+
+        '不含动态瞬间原片、私语、地点字段或照片文件名。'}</p>}
       {!blocked && !previewOnly && album.story.lock && <label className="film-lock"><input type="checkbox" checked={confirmed}
         disabled={busy} onChange={event=>setConfirmed(event.target.checked)}/>
         我确认：短片不继承彩蛋锁，拿到文件的人无需密码就能观看。</label>}

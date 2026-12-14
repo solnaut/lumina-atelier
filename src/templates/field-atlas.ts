@@ -18,7 +18,7 @@ export default {
       if (!groups.has(key)) groups.set(key,[]);
       groups.get(key)!.push(index);
     });
-    const stops = Array.from(groups,([place,indices]) => ({ name:e(place || '未标地点'), indices }));
+    const stops = Array.from(groups,([place,indices]) => ({ name:e(place || (v.album.writing?'沿途拾遗':'未标地点')), indices }));
     const route = [story.from,story.to].filter(Boolean).map(e).join('　→　');
     const index = stops.length>1 ? `<nav class="atlas-route" aria-label="按站浏览">
       <button type="button" data-atlas-filter="all" aria-pressed="true"><b>◎</b><span>全部站点</span><small>${photos.length} 张</small></button>
